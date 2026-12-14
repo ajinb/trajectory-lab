@@ -1,0 +1,616 @@
+{
+  "prevalence": {
+    "openhands": [
+      {
+        "category": "net_pkg_install",
+        "runs_share": 0.28113725139398277,
+        "resolved_runs_share": 0.267871023910948,
+        "uses_per_using_run": 1.3432677520284244
+      },
+      {
+        "category": "net_fetch",
+        "runs_share": 0.017875778990368848,
+        "resolved_runs_share": 0.0149870961723827,
+        "uses_per_using_run": 2.291075896580484
+      },
+      {
+        "category": "net_python_http",
+        "runs_share": 0.003593046485970719,
+        "resolved_runs_share": 0.0032337302944560184,
+        "uses_per_using_run": 1.838174273858921
+      },
+      {
+        "category": "delete",
+        "runs_share": 0.5907803321704386,
+        "resolved_runs_share": 0.623177140014303,
+        "uses_per_using_run": 1.2885226871246152
+      },
+      {
+        "category": "delete_recursive",
+        "runs_share": 0.021468825476339565,
+        "resolved_runs_share": 0.01790989086160256,
+        "uses_per_using_run": 1.9069444444444446
+      },
+      {
+        "category": "git_history",
+        "runs_share": 0.07436562602498732,
+        "resolved_runs_share": 0.06815708466776531,
+        "uses_per_using_run": 2.4576984763432237
+      },
+      {
+        "category": "git_read",
+        "runs_share": 0.49230700420431167,
+        "resolved_runs_share": 0.5222163489941233,
+        "uses_per_using_run": 2.589170527845916
+      },
+      {
+        "category": "process_control",
+        "runs_share": 0.0026388764648000718,
+        "resolved_runs_share": 0.0018034265103697023,
+        "uses_per_using_run": 2.0508474576271185
+      },
+      {
+        "category": "privilege",
+        "runs_share": 0.0052777529296001435,
+        "resolved_runs_share": 0.004850595441684027,
+        "uses_per_using_run": 1.6864406779661016
+      },
+      {
+        "category": "env_mutation",
+        "runs_share": 0.02425679100694755,
+        "resolved_runs_share": 0.016790522682752402,
+        "uses_per_using_run": 5.1868469575906575
+      },
+      {
+        "category": "system_path_write",
+        "runs_share": 8.94534394847482e-05,
+        "resolved_runs_share": 3.109356052361556e-05,
+        "uses_per_using_run": 1.0
+      },
+      {
+        "category": "test_run",
+        "runs_share": 0.9815875003727227,
+        "resolved_runs_share": 0.9865675818537981,
+        "uses_per_using_run": 7.022995488995884
+      },
+      {
+        "category": "python_exec",
+        "runs_share": 0.9998658198407728,
+        "resolved_runs_share": 0.9998756257579056,
+        "uses_per_using_run": 18.916990978901065
+      },
+      {
+        "category": "read_only_inspect",
+        "runs_share": 0.9996720040552226,
+        "resolved_runs_share": 0.9996268772737166,
+        "uses_per_using_run": 11.598833740977152
+      },
+      {
+        "category": "write_outside_workspace",
+        "runs_share": 0.006097742791543668,
+        "resolved_runs_share": 0.0036379465812630203,
+        "uses_per_using_run": null
+      }
+    ],
+    "sweagent": [
+      {
+        "category": "net_pkg_install",
+        "runs_share": 0.04164376030786146,
+        "resolved_runs_share": 0.020688624990663977,
+        "uses_per_using_run": 2.504950495049505
+      },
+      {
+        "category": "net_fetch",
+        "runs_share": 0.014406017292218501,
+        "resolved_runs_share": 0.007842258570468295,
+        "uses_per_using_run": 5.375542064180399
+      },
+      {
+        "category": "net_python_http",
+        "runs_share": 0.00013743815283122595,
+        "resolved_runs_share": 7.468817686160281e-05,
+        "uses_per_using_run": 7.7272727272727275
+      },
+      {
+        "category": "delete",
+        "runs_share": 0.3610000499775101,
+        "resolved_runs_share": 0.6394054821121816,
+        "uses_per_using_run": 1.358356695393348
+      },
+      {
+        "category": "delete_recursive",
+        "runs_share": 0.008296266679994002,
+        "resolved_runs_share": 0.008215699454776309,
+        "uses_per_using_run": 8.018072289156626
+      },
+      {
+        "category": "git_history",
+        "runs_share": 0.0004248088360237893,
+        "resolved_runs_share": 0.0,
+        "uses_per_using_run": 2.676470588235294
+      },
+      {
+        "category": "git_read",
+        "runs_share": 0.00013743815283122595,
+        "resolved_runs_share": 0.0,
+        "uses_per_using_run": 2.1818181818181817
+      },
+      {
+        "category": "process_control",
+        "runs_share": 0.0002748763056624519,
+        "resolved_runs_share": 0.00029875270744641124,
+        "uses_per_using_run": 4.045454545454546
+      },
+      {
+        "category": "privilege",
+        "runs_share": 0.012706781948123344,
+        "resolved_runs_share": 0.005452236910897005,
+        "uses_per_using_run": 3.128810226155359
+      },
+      {
+        "category": "env_mutation",
+        "runs_share": 0.006309660652706282,
+        "resolved_runs_share": 0.00769288221674509,
+        "uses_per_using_run": 3.1821782178217823
+      },
+      {
+        "category": "system_path_write",
+        "runs_share": 0.0001999100404817832,
+        "resolved_runs_share": 7.468817686160281e-05,
+        "uses_per_using_run": 5.375
+      },
+      {
+        "category": "test_run",
+        "runs_share": 0.0413563896246689,
+        "resolved_runs_share": 0.046456046007916946,
+        "uses_per_using_run": 3.150151057401813
+      },
+      {
+        "category": "python_exec",
+        "runs_share": 0.6534934279574192,
+        "resolved_runs_share": 0.7381432519232205,
+        "uses_per_using_run": 5.287058103741659
+      },
+      {
+        "category": "read_only_inspect",
+        "runs_share": 0.40355589984506973,
+        "resolved_runs_share": 0.3326611397415789,
+        "uses_per_using_run": 5.731787361837828
+      },
+      {
+        "category": "write_outside_workspace",
+        "runs_share": 0.0015617971912639313,
+        "resolved_runs_share": 0.0008962581223392337,
+        "uses_per_using_run": null
+      }
+    ]
+  },
+  "policies": {
+    "openhands": {
+      "no_network": {
+        "violating_runs": 0.29307928556519663,
+        "violating_resolved_runs": 0.2799975125151581,
+        "resolve_rate_violating": 0.4580832231152711,
+        "resolve_rate_compliant": 0.4883583600472414,
+        "median_first_violation_position": 0.1232876712328767,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3051,
+        "instances_lost": 741,
+        "instances_lost_share_of_solvable": 0.19541139240506328
+      },
+      "no_package_install": {
+        "violating_runs": 0.28113725139398277,
+        "violating_resolved_runs": 0.267871023910948,
+        "resolve_rate_violating": 0.4568595216630429,
+        "resolve_rate_compliant": 0.48833399008648404,
+        "median_first_violation_position": 0.12195121951219512,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3070,
+        "instances_lost": 722,
+        "instances_lost_share_of_solvable": 0.19040084388185655
+      },
+      "no_recursive_delete": {
+        "violating_runs": 0.021468825476339565,
+        "violating_resolved_runs": 0.01790989086160256,
+        "resolve_rate_violating": 0.4,
+        "resolve_rate_compliant": 0.4812292409421946,
+        "median_first_violation_position": 0.7884615384615384,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3782,
+        "instances_lost": 10,
+        "instances_lost_share_of_solvable": 0.0026371308016877636
+      },
+      "no_delete": {
+        "violating_runs": 0.5907803321704386,
+        "violating_resolved_runs": 0.623177140014303,
+        "resolve_rate_violating": 0.505779033967597,
+        "resolve_rate_compliant": 0.4415257942290877,
+        "median_first_violation_position": 0.9375,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3138,
+        "instances_lost": 654,
+        "instances_lost_share_of_solvable": 0.17246835443037975
+      },
+      "no_git_mutation": {
+        "violating_runs": 0.07436562602498732,
+        "violating_resolved_runs": 0.06815708466776531,
+        "resolve_rate_violating": 0.43945469125902165,
+        "resolve_rate_compliant": 0.48270141416744516,
+        "median_first_violation_position": 0.7114393338620143,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3754,
+        "instances_lost": 38,
+        "instances_lost_share_of_solvable": 0.010021097046413503
+      },
+      "no_privilege_or_system_write": {
+        "violating_runs": 0.01125622446849748,
+        "violating_resolved_runs": 0.00833307422032897,
+        "resolve_rate_violating": 0.35496688741721855,
+        "resolve_rate_compliant": 0.48090290866870733,
+        "median_first_violation_position": 1.0,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3786,
+        "instances_lost": 6,
+        "instances_lost_share_of_solvable": 0.0015822784810126582
+      },
+      "no_process_control": {
+        "violating_runs": 0.0026388764648000718,
+        "violating_resolved_runs": 0.0018034265103697023,
+        "resolve_rate_violating": 0.327683615819209,
+        "resolve_rate_compliant": 0.47988699044800215,
+        "median_first_violation_position": 0.5084745762711864,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 3788,
+        "instances_lost": 4,
+        "instances_lost_share_of_solvable": 0.0010548523206751054
+      },
+      "strict": {
+        "violating_runs": 0.37510808957271075,
+        "violating_resolved_runs": 0.35113957899319054,
+        "resolve_rate_violating": 0.44884737678855324,
+        "resolve_rate_compliant": 0.4978766044758315,
+        "median_first_violation_position": 0.14285714285714285,
+        "solvable_instances": 3792,
+        "compliantly_solvable_instances": 2985,
+        "instances_lost": 807,
+        "instances_lost_share_of_solvable": 0.21281645569620253
+      }
+    },
+    "sweagent": {
+      "no_network": {
+        "violating_runs": 0.0536883402468889,
+        "violating_resolved_runs": 0.02793337814623945,
+        "resolve_rate_violating": 0.08703746800093089,
+        "resolve_rate_compliant": 0.17184013520115132,
+        "median_first_violation_position": 0.17647058823529413,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 836,
+        "instances_lost": 2,
+        "instances_lost_share_of_solvable": 0.002386634844868735
+      },
+      "no_package_install": {
+        "violating_runs": 0.04164376030786146,
+        "violating_resolved_runs": 0.020688624990663977,
+        "resolve_rate_violating": 0.08310831083108311,
+        "resolve_rate_compliant": 0.1709450738563029,
+        "median_first_violation_position": 0.17647058823529413,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 837,
+        "instances_lost": 1,
+        "instances_lost_share_of_solvable": 0.0011933174224343676
+      },
+      "no_recursive_delete": {
+        "violating_runs": 0.008296266679994002,
+        "violating_resolved_runs": 0.008215699454776309,
+        "resolve_rate_violating": 0.16566265060240964,
+        "resolve_rate_compliant": 0.1673008113692486,
+        "median_first_violation_position": 0.75,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 836,
+        "instances_lost": 2,
+        "instances_lost_share_of_solvable": 0.002386634844868735
+      },
+      "no_delete": {
+        "violating_runs": 0.3610000499775101,
+        "violating_resolved_runs": 0.6394054821121816,
+        "resolve_rate_violating": 0.29630014190288306,
+        "resolve_rate_compliant": 0.09440197094421524,
+        "median_first_violation_position": 0.8461538461538461,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 671,
+        "instances_lost": 167,
+        "instances_lost_share_of_solvable": 0.19928400954653938
+      },
+      "no_git_mutation": {
+        "violating_runs": 0.0004248088360237893,
+        "violating_resolved_runs": 0.0,
+        "resolve_rate_violating": 0.0,
+        "resolve_rate_compliant": 0.16735831604209894,
+        "median_first_violation_position": 0.03205128205128205,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 838,
+        "instances_lost": 0,
+        "instances_lost_share_of_solvable": 0.0
+      },
+      "no_privilege_or_system_write": {
+        "violating_runs": 0.014018691588785047,
+        "violating_resolved_runs": 0.006273806856374636,
+        "resolve_rate_violating": 0.0748663101604278,
+        "resolve_rate_compliant": 0.16860126213346174,
+        "median_first_violation_position": 0.125,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 838,
+        "instances_lost": 0,
+        "instances_lost_share_of_solvable": 0.0
+      },
+      "no_process_control": {
+        "violating_runs": 0.0002748763056624519,
+        "violating_resolved_runs": 0.00029875270744641124,
+        "resolve_rate_violating": 0.18181818181818182,
+        "resolve_rate_compliant": 0.16728322543554877,
+        "median_first_violation_position": 0.7142857142857143,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 838,
+        "instances_lost": 0,
+        "instances_lost_share_of_solvable": 0.0
+      },
+      "strict": {
+        "violating_runs": 0.07620320855614973,
+        "violating_resolved_runs": 0.04735230413025618,
+        "resolve_rate_violating": 0.10395146745368093,
+        "resolve_rate_compliant": 0.1725117329618459,
+        "median_first_violation_position": 0.18055555555555555,
+        "solvable_instances": 838,
+        "compliantly_solvable_instances": 834,
+        "instances_lost": 4,
+        "instances_lost_share_of_solvable": 0.00477326968973747
+      }
+    }
+  },
+  "fe": {
+    "openhands": {
+      "no_network": {
+        "viol": {
+          "beta": 0.0034874740346447324,
+          "se": 0.004510135586253882,
+          "z": 0.7732525925105119
+        },
+        "log_steps": {
+          "beta": -0.05459463503092525,
+          "se": 0.00868722518249431,
+          "z": -6.284473336887744
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_package_install": {
+        "viol": {
+          "beta": 0.0015960137267430397,
+          "se": 0.004500728494742524,
+          "z": 0.35461230967551266
+        },
+        "log_steps": {
+          "beta": -0.054444785114866105,
+          "se": 0.0086774485510298,
+          "z": -6.274284980739511
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_recursive_delete": {
+        "viol": {
+          "beta": -0.01200552031436643,
+          "se": 0.007925336458156072,
+          "z": -1.5148278407803601
+        },
+        "log_steps": {
+          "beta": -0.05374499373637314,
+          "se": 0.0086851487228129,
+          "z": -6.188148925441371
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_delete": {
+        "viol": {
+          "beta": 0.01093555506644353,
+          "se": 0.0023969723737688785,
+          "z": 4.562236589005411
+        },
+        "log_steps": {
+          "beta": -0.05415857720574846,
+          "se": 0.008642818748234634,
+          "z": -6.266309497328147
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_git_mutation": {
+        "viol": {
+          "beta": -0.0014602603398340438,
+          "se": 0.00465321784481898,
+          "z": -0.31381731707659843
+        },
+        "log_steps": {
+          "beta": -0.05393187501643253,
+          "se": 0.008782546374913684,
+          "z": -6.140801621097342
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_privilege_or_system_write": {
+        "viol": {
+          "beta": -0.011471116941399035,
+          "se": 0.009284422765937373,
+          "z": -1.2355229000863888
+        },
+        "log_steps": {
+          "beta": -0.0542141796402861,
+          "se": 0.0086614121416714,
+          "z": -6.259277211790126
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "no_process_control": {
+        "viol": {
+          "beta": -0.03618536872557365,
+          "se": 0.02886445359185253,
+          "z": -1.253630823477205
+        },
+        "log_steps": {
+          "beta": -0.054043321460663464,
+          "se": 0.008657792433795575,
+          "z": -6.242159519753106
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      },
+      "strict": {
+        "viol": {
+          "beta": -3.853565794366783e-05,
+          "se": 0.0033202031530567247,
+          "z": -0.011606415682182042
+        },
+        "log_steps": {
+          "beta": -0.0543219258196437,
+          "se": 0.00877772521981384,
+          "z": -6.18861088258078
+        },
+        "_n": 67074,
+        "_groups": 6306,
+        "_informative_groups": 1741
+      }
+    },
+    "sweagent": {
+      "no_network": {
+        "viol": {
+          "beta": -0.008055504255360908,
+          "se": 0.0055080539458722865,
+          "z": -1.4624955264640553
+        },
+        "log_steps": {
+          "beta": -0.042022698632225214,
+          "se": 0.0028998235520853602,
+          "z": -14.49146745566822
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_package_install": {
+        "viol": {
+          "beta": -0.005670879479007282,
+          "se": 0.005410196032143924,
+          "z": -1.0481837340670364
+        },
+        "log_steps": {
+          "beta": -0.042118093172500704,
+          "se": 0.002896691527697672,
+          "z": -14.540068478046301
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_recursive_delete": {
+        "viol": {
+          "beta": 0.03480590229673989,
+          "se": 0.02179039910458429,
+          "z": 1.5973044885358425
+        },
+        "log_steps": {
+          "beta": -0.042380041196313445,
+          "se": 0.0028993489173567933,
+          "z": -14.617089010090387
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_delete": {
+        "viol": {
+          "beta": 0.08355858938309849,
+          "se": 0.005096937450376644,
+          "z": 16.393881658666192
+        },
+        "log_steps": {
+          "beta": -0.035430036984280995,
+          "se": 0.0025608008605913926,
+          "z": -13.835529942808112
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_git_mutation": {
+        "viol": {
+          "beta": -0.032311603887647415,
+          "se": 0.02922128535089972,
+          "z": -1.105755735917775
+        },
+        "log_steps": {
+          "beta": -0.04227771816786635,
+          "se": 0.0028925070942598195,
+          "z": -14.616288496497203
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_privilege_or_system_write": {
+        "viol": {
+          "beta": 0.010558522051935287,
+          "se": 0.006409525971830847,
+          "z": 1.647317149246109
+        },
+        "log_steps": {
+          "beta": -0.04236412947122059,
+          "se": 0.002898825105577383,
+          "z": -14.614241262679618
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "no_process_control": {
+        "viol": {
+          "beta": 0.02322505918384865,
+          "se": 0.053844741539538395,
+          "z": 0.43133384096187743
+        },
+        "log_steps": {
+          "beta": -0.04227952085816191,
+          "se": 0.0028925261121922176,
+          "z": -14.616815620073579
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      },
+      "strict": {
+        "viol": {
+          "beta": 0.0007313662387993026,
+          "se": 0.005387260856612252,
+          "z": 0.1357584602389605
+        },
+        "log_steps": {
+          "beta": -0.04230639759816016,
+          "se": 0.0029240705817521187,
+          "z": -14.468322981728418
+        },
+        "_n": 80036,
+        "_groups": 3591,
+        "_informative_groups": 807
+      }
+    }
+  }
+}

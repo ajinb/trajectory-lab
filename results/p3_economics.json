@@ -1,0 +1,1135 @@
+{
+  "spend": {
+    "openhands": {
+      "no_cache": {
+        "mean_cost_usd": 6.027500174792021,
+        "median_cost_usd": 5.26881975,
+        "cost_per_resolved_usd": 12.570770396567271,
+        "failure_tax": 0.5856906701240305,
+        "top_decile_share": 0.20795515782604057,
+        "mean_cost_resolved_usd": 5.208187459026461,
+        "mean_cost_unresolved_usd": 6.782230969961047
+      },
+      "prefix_cache": {
+        "mean_cost_usd": 0.9300322699894893,
+        "median_cost_usd": 0.84090855,
+        "cost_per_resolved_usd": 1.9396469163668733,
+        "failure_tax": 0.5764591542513653,
+        "top_decile_share": 0.1906083174345633,
+        "mean_cost_resolved_usd": 0.8215196954117564,
+        "mean_cost_unresolved_usd": 1.0299913944128978
+      },
+      "runs": 67074,
+      "resolve_rate": 0.4794853445448311,
+      "submit_rate": 0.9055520768106867,
+      "cache_saving": 0.8457018261270179,
+      "mean_input_tokens_per_run": 1944330.5763857828,
+      "mean_output_tokens_per_run": 12967.229708978144
+    },
+    "sweagent": {
+      "no_cache": {
+        "mean_cost_usd": 0.9443083548072717,
+        "median_cost_usd": 0.34578825,
+        "cost_per_resolved_usd": 5.644762056688325,
+        "failure_tax": 0.9354047566146229,
+        "top_decile_share": 0.44633791959900493,
+        "mean_cost_resolved_usd": 0.36462477890432443,
+        "mean_cost_unresolved_usd": 1.0607652073980436
+      },
+      "prefix_cache": {
+        "mean_cost_usd": 0.17625924476322857,
+        "median_cost_usd": 0.092171025,
+        "cost_per_resolved_usd": 1.0536192885671074,
+        "failure_tax": 0.9196514401400488,
+        "top_decile_share": 0.341538733758681,
+        "mean_cost_resolved_usd": 0.0846567924770334,
+        "mean_cost_unresolved_usd": 0.194661928099961
+      },
+      "runs": 80035,
+      "resolve_rate": 0.16728931092646968,
+      "submit_rate": 0.9021428125195227,
+      "cache_saving": 0.8133456684292473,
+      "mean_input_tokens_per_run": 299920.3565814956,
+      "mean_output_tokens_per_run": 2969.8190041856687
+    }
+  },
+  "hazard": {
+    "openhands": [
+      {
+        "steps": "11-20",
+        "runs": 3,
+        "share": 4.47267197423741e-05,
+        "resolve_rate": 0.0,
+        "submit_rate": 0.0
+      },
+      {
+        "steps": "21-30",
+        "runs": 205,
+        "share": 0.0030563258490622297,
+        "resolve_rate": 0.6634146341463415,
+        "submit_rate": 0.775609756097561
+      },
+      {
+        "steps": "31-40",
+        "runs": 4312,
+        "share": 0.06428720517637236,
+        "resolve_rate": 0.6753246753246753,
+        "submit_rate": 0.976113172541744
+      },
+      {
+        "steps": "41-50",
+        "runs": 12901,
+        "share": 0.1923398037987894,
+        "resolve_rate": 0.6253778776839005,
+        "submit_rate": 0.9931013099759709
+      },
+      {
+        "steps": "51-60",
+        "runs": 15412,
+        "share": 0.22977606822315652,
+        "resolve_rate": 0.5484687256683104,
+        "submit_rate": 0.9957825071372957
+      },
+      {
+        "steps": "61-70",
+        "runs": 12287,
+        "share": 0.1831857351581835,
+        "resolve_rate": 0.45601041751444615,
+        "submit_rate": 0.9945470822820868
+      },
+      {
+        "steps": "71-80",
+        "runs": 8118,
+        "share": 0.1210305036228643,
+        "resolve_rate": 0.3998521803399852,
+        "submit_rate": 0.9905149051490515
+      },
+      {
+        "steps": "81-100",
+        "runs": 13836,
+        "share": 0.20627963145182932,
+        "resolve_rate": 0.27052616363110726,
+        "submit_rate": 0.57466030644695
+      }
+    ],
+    "sweagent": [
+      {
+        "steps": "1-10",
+        "runs": 20327,
+        "share": 0.25397638533141753,
+        "resolve_rate": 0.2537019727456093,
+        "submit_rate": 0.9195651104442367
+      },
+      {
+        "steps": "11-20",
+        "runs": 25649,
+        "share": 0.3204722933716499,
+        "resolve_rate": 0.23650044836055986,
+        "submit_rate": 0.9399976607275138
+      },
+      {
+        "steps": "21-30",
+        "runs": 11580,
+        "share": 0.1446866995689386,
+        "resolve_rate": 0.10647668393782384,
+        "submit_rate": 0.8733160621761658
+      },
+      {
+        "steps": "31-40",
+        "runs": 9022,
+        "share": 0.11272568251390017,
+        "resolve_rate": 0.04832631345599645,
+        "submit_rate": 0.8786300155176235
+      },
+      {
+        "steps": "41-50",
+        "runs": 5496,
+        "share": 0.06866995689385894,
+        "resolve_rate": 0.03711790393013101,
+        "submit_rate": 0.8770014556040757
+      },
+      {
+        "steps": "51-60",
+        "runs": 2621,
+        "share": 0.03274817267445493,
+        "resolve_rate": 0.04845478824876002,
+        "submit_rate": 0.8775276611980161
+      },
+      {
+        "steps": "61-70",
+        "runs": 1356,
+        "share": 0.01694258761791716,
+        "resolve_rate": 0.03687315634218289,
+        "submit_rate": 0.8738938053097345
+      },
+      {
+        "steps": "71-80",
+        "runs": 819,
+        "share": 0.010233023052414568,
+        "resolve_rate": 0.047619047619047616,
+        "submit_rate": 0.8681318681318682
+      },
+      {
+        "steps": "81-100",
+        "runs": 986,
+        "share": 0.012319610170550385,
+        "resolve_rate": 0.04056795131845842,
+        "submit_rate": 0.8265720081135902
+      },
+      {
+        "steps": "101-150",
+        "runs": 1250,
+        "share": 0.015618167051914787,
+        "resolve_rate": 0.0184,
+        "submit_rate": 0.6952
+      },
+      {
+        "steps": "151-1000",
+        "runs": 929,
+        "share": 0.01160742175298307,
+        "resolve_rate": 0.015069967707212056,
+        "submit_rate": 0.7115177610333692
+      }
+    ]
+  },
+  "caps": {
+    "openhands": {
+      "no_cache": [
+        {
+          "cap": 5,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.0931634505098846,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 31054.48350329487
+        },
+        {
+          "cap": 10,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.2514466180449951,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 83815.53934833169
+        },
+        {
+          "cap": 15,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.48935384974058505,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 163117.94991352834
+        },
+        {
+          "cap": 20,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.7852870727927364,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 261762.35759757878
+        },
+        {
+          "cap": 25,
+          "resolve_rate": 8.94534394847482e-05,
+          "mean_cost_usd": 1.130203545487074,
+          "cost_per_resolved_usd": 12634.545435,
+          "_cost_units": 376734.515162358
+        },
+        {
+          "cap": 30,
+          "resolve_rate": 0.002027611294987626,
+          "mean_cost_usd": 1.525041985855175,
+          "cost_per_resolved_usd": 752.1372511709559,
+          "_cost_units": 508347.32861839165
+        },
+        {
+          "cap": 40,
+          "resolve_rate": 0.04544234725825208,
+          "mean_cost_usd": 2.461801541014402,
+          "cost_per_resolved_usd": 54.1741721003937,
+          "_cost_units": 820600.5136714673
+        },
+        {
+          "cap": 50,
+          "resolve_rate": 0.16572740555207682,
+          "mean_cost_usd": 3.469897211892835,
+          "cost_per_resolved_usd": 20.937377257151855,
+          "_cost_units": 1156632.4039642783
+        },
+        {
+          "cap": 60,
+          "resolve_rate": 0.2917523928795062,
+          "mean_cost_usd": 4.347485352603096,
+          "cost_per_resolved_usd": 14.901284303771272,
+          "_cost_units": 1449161.7842010318
+        },
+        {
+          "cap": 70,
+          "resolve_rate": 0.37528699645168023,
+          "mean_cost_usd": 5.010126408064227,
+          "cost_per_resolved_usd": 13.350119922711741,
+          "_cost_units": 1670042.1360214092
+        },
+        {
+          "cap": 80,
+          "resolve_rate": 0.423681307212929,
+          "mean_cost_usd": 5.476099103631809,
+          "cost_per_resolved_usd": 12.925042975473293,
+          "_cost_units": 1825366.3678772699
+        },
+        {
+          "cap": 90,
+          "resolve_rate": 0.44977189372931387,
+          "mean_cost_usd": 5.801284573474819,
+          "cost_per_resolved_usd": 12.898281672011736,
+          "_cost_units": 1933761.5244916063
+        },
+        {
+          "cap": 100,
+          "resolve_rate": 0.4794853445448311,
+          "mean_cost_usd": 6.027500174792021,
+          "cost_per_resolved_usd": 12.570770396567271,
+          "_cost_units": 2009166.7249306736
+        }
+      ],
+      "prefix_cache": [
+        {
+          "cap": 5,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.04178029227849092,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 13926.764092830308
+        },
+        {
+          "cap": 10,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.07793059845581,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 25976.86615193667
+        },
+        {
+          "cap": 15,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.12075367780827892,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 40251.225936092975
+        },
+        {
+          "cap": 20,
+          "resolve_rate": 0.0,
+          "mean_cost_usd": 0.16743414519802755,
+          "cost_per_resolved_usd": null,
+          "_cost_units": 55811.38173267585
+        },
+        {
+          "cap": 25,
+          "resolve_rate": 8.94534394847482e-05,
+          "mean_cost_usd": 0.22213171517409874,
+          "cost_per_resolved_usd": 2483.2104439312498,
+          "_cost_units": 74043.9050580329
+        },
+        {
+          "cap": 30,
+          "resolve_rate": 0.002027611294987626,
+          "mean_cost_usd": 0.2854418811448922,
+          "cost_per_resolved_usd": 140.77741717582717,
+          "_cost_units": 95147.29371496406
+        },
+        {
+          "cap": 40,
+          "resolve_rate": 0.04544234725825208,
+          "mean_cost_usd": 0.4316066512428437,
+          "cost_per_resolved_usd": 9.497895185519193,
+          "_cost_units": 143868.88374761457
+        },
+        {
+          "cap": 50,
+          "resolve_rate": 0.16572740555207682,
+          "mean_cost_usd": 0.5806788983210708,
+          "cost_per_resolved_usd": 3.5038193978038414,
+          "_cost_units": 193559.63277369027
+        },
+        {
+          "cap": 60,
+          "resolve_rate": 0.2917523928795062,
+          "mean_cost_usd": 0.7051085097135255,
+          "cost_per_resolved_usd": 2.4168045470144106,
+          "_cost_units": 235036.16990450845
+        },
+        {
+          "cap": 70,
+          "resolve_rate": 0.37528699645168023,
+          "mean_cost_usd": 0.7961264227955318,
+          "cost_per_resolved_usd": 2.1213802511754127,
+          "_cost_units": 265375.47426517727
+        },
+        {
+          "cap": 80,
+          "resolve_rate": 0.423681307212929,
+          "mean_cost_usd": 0.8583600637087397,
+          "cost_per_resolved_usd": 2.025956890463791,
+          "_cost_units": 286120.02123624657
+        },
+        {
+          "cap": 90,
+          "resolve_rate": 0.44977189372931387,
+          "mean_cost_usd": 0.9009279370566464,
+          "cost_per_resolved_usd": 2.003077447962659,
+          "_cost_units": 300309.31235221546
+        },
+        {
+          "cap": 100,
+          "resolve_rate": 0.4794853445448311,
+          "mean_cost_usd": 0.9300322699894893,
+          "cost_per_resolved_usd": 1.9396469163668733,
+          "_cost_units": 310010.75666316313
+        }
+      ]
+    },
+    "sweagent": {
+      "no_cache": [
+        {
+          "cap": 5,
+          "resolve_rate": 0.009170987692884363,
+          "mean_cost_usd": 0.05152955040607235,
+          "cost_per_resolved_usd": 5.618756902929155,
+          "_cost_units": 17176.516802024114
+        },
+        {
+          "cap": 10,
+          "resolve_rate": 0.06443430998937964,
+          "mean_cost_usd": 0.13189863711813582,
+          "cost_per_resolved_usd": 2.0470249024141944,
+          "_cost_units": 43966.21237271194
+        },
+        {
+          "cap": 15,
+          "resolve_rate": 0.11712375835571938,
+          "mean_cost_usd": 0.22108358341975387,
+          "cost_per_resolved_usd": 1.887606635267762,
+          "_cost_units": 73694.52780658462
+        },
+        {
+          "cap": 20,
+          "resolve_rate": 0.14022615105891173,
+          "mean_cost_usd": 0.310508175520085,
+          "cost_per_resolved_usd": 2.214338575046779,
+          "_cost_units": 103502.72517336166
+        },
+        {
+          "cap": 25,
+          "resolve_rate": 0.15048416317860935,
+          "mean_cost_usd": 0.39931375865558816,
+          "cost_per_resolved_usd": 2.65352679126536,
+          "_cost_units": 133104.58621852938
+        },
+        {
+          "cap": 30,
+          "resolve_rate": 0.15563191103892046,
+          "mean_cost_usd": 0.4827941871618667,
+          "cost_per_resolved_usd": 3.1021542043593455,
+          "_cost_units": 160931.39572062224
+        },
+        {
+          "cap": 40,
+          "resolve_rate": 0.16107952770662834,
+          "mean_cost_usd": 0.6151576030049353,
+          "cost_per_resolved_usd": 3.8189682560114804,
+          "_cost_units": 205052.53433497844
+        },
+        {
+          "cap": 50,
+          "resolve_rate": 0.16362841256950084,
+          "mean_cost_usd": 0.6952661687761604,
+          "cost_per_resolved_usd": 4.249055270158827,
+          "_cost_units": 231755.38959205349
+        },
+        {
+          "cap": 60,
+          "resolve_rate": 0.1652152183419754,
+          "mean_cost_usd": 0.7439684899731367,
+          "cost_per_resolved_usd": 4.503026400589881,
+          "_cost_units": 247989.49665771224
+        },
+        {
+          "cap": 70,
+          "resolve_rate": 0.16583994502405197,
+          "mean_cost_usd": 0.7773787279034172,
+          "cost_per_resolved_usd": 4.6875240328298045,
+          "_cost_units": 259126.2426344724
+        },
+        {
+          "cap": 80,
+          "resolve_rate": 0.16632723183607173,
+          "mean_cost_usd": 0.8030697048166426,
+          "cost_per_resolved_usd": 4.828251489257813,
+          "_cost_units": 267689.9016055476
+        },
+        {
+          "cap": 90,
+          "resolve_rate": 0.16663959517711002,
+          "mean_cost_usd": 0.8239920629630786,
+          "cost_per_resolved_usd": 4.944755549167728,
+          "_cost_units": 274664.0209876929
+        },
+        {
+          "cap": 100,
+          "resolve_rate": 0.16682701318173299,
+          "mean_cost_usd": 0.8413885850659087,
+          "cost_per_resolved_usd": 5.043479284433045,
+          "_cost_units": 280462.86168863624
+        },
+        {
+          "cap": 125,
+          "resolve_rate": 0.16703942025363902,
+          "mean_cost_usd": 0.8731848963609671,
+          "cost_per_resolved_usd": 5.227418144980926,
+          "_cost_units": 291061.6321203224
+        },
+        {
+          "cap": 150,
+          "resolve_rate": 0.16711438745548823,
+          "mean_cost_usd": 0.8950812163147372,
+          "cost_per_resolved_usd": 5.356099076467289,
+          "_cost_units": 298360.40543824574
+        },
+        {
+          "cap": 200,
+          "resolve_rate": 0.16723933279190353,
+          "mean_cost_usd": 0.9225166933029301,
+          "cost_per_resolved_usd": 5.5161466976839755,
+          "_cost_units": 307505.56443431
+        },
+        {
+          "cap": 300,
+          "resolve_rate": 0.16728931092646968,
+          "mean_cost_usd": 0.9418201631661148,
+          "cost_per_resolved_usd": 5.629888472552095,
+          "_cost_units": 313940.05438870494
+        },
+        {
+          "cap": 408,
+          "resolve_rate": 0.16728931092646968,
+          "mean_cost_usd": 0.9443083548072717,
+          "cost_per_resolved_usd": 5.644762056688325,
+          "_cost_units": 314769.4516024239
+        }
+      ],
+      "prefix_cache": [
+        {
+          "cap": 5,
+          "resolve_rate": 0.009170987692884363,
+          "mean_cost_usd": 0.023795390074811025,
+          "cost_per_resolved_usd": 2.5946376629938697,
+          "_cost_units": 7931.796691603675
+        },
+        {
+          "cap": 10,
+          "resolve_rate": 0.06443430998937964,
+          "mean_cost_usd": 0.04642916964015743,
+          "cost_per_resolved_usd": 0.7205659476730658,
+          "_cost_units": 15476.389880052477
+        },
+        {
+          "cap": 15,
+          "resolve_rate": 0.11712375835571938,
+          "mean_cost_usd": 0.06670049306928219,
+          "cost_per_resolved_usd": 0.5694873013441435,
+          "_cost_units": 22233.49768976073
+        },
+        {
+          "cap": 20,
+          "resolve_rate": 0.14022615105891173,
+          "mean_cost_usd": 0.08435090622821266,
+          "cost_per_resolved_usd": 0.6015347750133653,
+          "_cost_units": 28116.96874273755
+        },
+        {
+          "cap": 25,
+          "resolve_rate": 0.15048416317860935,
+          "mean_cost_usd": 0.10014928657759105,
+          "cost_per_resolved_usd": 0.6655137953534955,
+          "_cost_units": 33383.09552586368
+        },
+        {
+          "cap": 30,
+          "resolve_rate": 0.15563191103892046,
+          "mean_cost_usd": 0.11391481445086524,
+          "cost_per_resolved_usd": 0.7319502388065992,
+          "_cost_units": 37971.60481695508
+        },
+        {
+          "cap": 40,
+          "resolve_rate": 0.16107952770662834,
+          "mean_cost_usd": 0.13405039637143124,
+          "cost_per_resolved_usd": 0.832200083275481,
+          "_cost_units": 44683.46545714375
+        },
+        {
+          "cap": 50,
+          "resolve_rate": 0.16362841256950084,
+          "mean_cost_usd": 0.1453244576294746,
+          "cost_per_resolved_usd": 0.8881370621850183,
+          "_cost_units": 48441.48587649153
+        },
+        {
+          "cap": 60,
+          "resolve_rate": 0.1652152183419754,
+          "mean_cost_usd": 0.15186316623461613,
+          "cost_per_resolved_usd": 0.9191838848663315,
+          "_cost_units": 50621.055411538706
+        },
+        {
+          "cap": 70,
+          "resolve_rate": 0.16583994502405197,
+          "mean_cost_usd": 0.15621533079309052,
+          "cost_per_resolved_usd": 0.9419644390887516,
+          "_cost_units": 52071.776931030174
+        },
+        {
+          "cap": 80,
+          "resolve_rate": 0.16632723183607173,
+          "mean_cost_usd": 0.159487011542294,
+          "cost_per_resolved_usd": 0.9588749225351184,
+          "_cost_units": 53162.33718076466
+        },
+        {
+          "cap": 90,
+          "resolve_rate": 0.16663959517711002,
+          "mean_cost_usd": 0.1621059704045105,
+          "cost_per_resolved_usd": 0.9727938322954937,
+          "_cost_units": 54035.32346817017
+        },
+        {
+          "cap": 100,
+          "resolve_rate": 0.16682701318173299,
+          "mean_cost_usd": 0.16425143823733368,
+          "cost_per_resolved_usd": 0.9845614034844967,
+          "_cost_units": 54750.479412444554
+        },
+        {
+          "cap": 125,
+          "resolve_rate": 0.16703942025363902,
+          "mean_cost_usd": 0.1680971099470544,
+          "cost_per_resolved_usd": 1.0063319765586434,
+          "_cost_units": 56032.369982351476
+        },
+        {
+          "cap": 150,
+          "resolve_rate": 0.16711438745548823,
+          "mean_cost_usd": 0.17067985099721997,
+          "cost_per_resolved_usd": 1.0213354672570094,
+          "_cost_units": 56893.28366573999
+        },
+        {
+          "cap": 200,
+          "resolve_rate": 0.16723933279190353,
+          "mean_cost_usd": 0.17383554456550263,
+          "cost_per_resolved_usd": 1.0394417489204335,
+          "_cost_units": 57945.1815218342
+        },
+        {
+          "cap": 300,
+          "resolve_rate": 0.16728931092646968,
+          "mean_cost_usd": 0.17598972381817335,
+          "cost_per_resolved_usd": 1.0520081817751512,
+          "_cost_units": 58663.241272724445
+        },
+        {
+          "cap": 408,
+          "resolve_rate": 0.16728931092646968,
+          "mean_cost_usd": 0.17625924476322857,
+          "cost_per_resolved_usd": 1.0536192885671074,
+          "_cost_units": 58753.08158774286
+        }
+      ]
+    }
+  },
+  "optimal_cap": {
+    "openhands": {
+      "no_cache": [
+        {
+          "value_usd": 0.0,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -6.027500174792021,
+          "gain_vs_uncapped_usd": 5.9343367242821365
+        },
+        {
+          "value_usd": 0.03,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -6.013115614455676,
+          "gain_vs_uncapped_usd": 5.9199521639457915
+        },
+        {
+          "value_usd": 0.09,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -5.9843464937829856,
+          "gain_vs_uncapped_usd": 5.891183043273101
+        },
+        {
+          "value_usd": 0.3,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -5.883654571428572,
+          "gain_vs_uncapped_usd": 5.790491120918688
+        },
+        {
+          "value_usd": 0.9,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -5.595963364701673,
+          "gain_vs_uncapped_usd": 5.5027999141917885
+        },
+        {
+          "value_usd": 3.0,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -4.589044141157529,
+          "gain_vs_uncapped_usd": 4.495880690647643
+        },
+        {
+          "value_usd": 9.0,
+          "best_cap": 5,
+          "best_net_usd": -0.0931634505098846,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -1.7121320738885408,
+          "gain_vs_uncapped_usd": 1.6189686233786562
+        },
+        {
+          "value_usd": 30.0,
+          "best_cap": 100,
+          "best_net_usd": 8.357060161552912,
+          "best_resolve_rate": 0.4794853445448311,
+          "uncapped_net_usd": 8.357060161552912,
+          "gain_vs_uncapped_usd": 0.0
+        }
+      ],
+      "prefix_cache": [
+        {
+          "value_usd": 0.0,
+          "best_cap": 5,
+          "best_net_usd": -0.04178029227849092,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -0.9300322699894893,
+          "gain_vs_uncapped_usd": 0.8882519777109985
+        },
+        {
+          "value_usd": 0.03,
+          "best_cap": 5,
+          "best_net_usd": -0.04178029227849092,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -0.9156477096531445,
+          "gain_vs_uncapped_usd": 0.8738674173746535
+        },
+        {
+          "value_usd": 0.09,
+          "best_cap": 5,
+          "best_net_usd": -0.04178029227849092,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -0.8868785889804546,
+          "gain_vs_uncapped_usd": 0.8450982967019638
+        },
+        {
+          "value_usd": 0.3,
+          "best_cap": 5,
+          "best_net_usd": -0.04178029227849092,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -0.7861866666260401,
+          "gain_vs_uncapped_usd": 0.7444063743475492
+        },
+        {
+          "value_usd": 0.9,
+          "best_cap": 5,
+          "best_net_usd": -0.04178029227849092,
+          "best_resolve_rate": 0.0,
+          "uncapped_net_usd": -0.4984954598991414,
+          "gain_vs_uncapped_usd": 0.4567151676206505
+        },
+        {
+          "value_usd": 3.0,
+          "best_cap": 100,
+          "best_net_usd": 0.5084237636450039,
+          "best_resolve_rate": 0.4794853445448311,
+          "uncapped_net_usd": 0.5084237636450039,
+          "gain_vs_uncapped_usd": 0.0
+        },
+        {
+          "value_usd": 9.0,
+          "best_cap": 100,
+          "best_net_usd": 3.385335830913991,
+          "best_resolve_rate": 0.4794853445448311,
+          "uncapped_net_usd": 3.385335830913991,
+          "gain_vs_uncapped_usd": 0.0
+        },
+        {
+          "value_usd": 30.0,
+          "best_cap": 100,
+          "best_net_usd": 13.454528066355444,
+          "best_resolve_rate": 0.4794853445448311,
+          "uncapped_net_usd": 13.454528066355444,
+          "gain_vs_uncapped_usd": 0.0
+        }
+      ]
+    },
+    "sweagent": {
+      "no_cache": [
+        {
+          "value_usd": 0.0,
+          "best_cap": 5,
+          "best_net_usd": -0.05152955040607235,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.9443083548072717,
+          "gain_vs_uncapped_usd": 0.8927788044011995
+        },
+        {
+          "value_usd": 0.03,
+          "best_cap": 5,
+          "best_net_usd": -0.051254420775285824,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.9392896754794775,
+          "gain_vs_uncapped_usd": 0.8880352547041919
+        },
+        {
+          "value_usd": 0.09,
+          "best_cap": 5,
+          "best_net_usd": -0.05070416151371275,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.9292523168238894,
+          "gain_vs_uncapped_usd": 0.8785481553101765
+        },
+        {
+          "value_usd": 0.3,
+          "best_cap": 5,
+          "best_net_usd": -0.04877825409820703,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.8941215615293309,
+          "gain_vs_uncapped_usd": 0.8453433074311237
+        },
+        {
+          "value_usd": 0.9,
+          "best_cap": 5,
+          "best_net_usd": -0.04327566148247642,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.7937479749734491,
+          "gain_vs_uncapped_usd": 0.7504723134909727
+        },
+        {
+          "value_usd": 3.0,
+          "best_cap": 15,
+          "best_net_usd": 0.13028769164740425,
+          "best_resolve_rate": 0.11712375835571938,
+          "uncapped_net_usd": -0.4424404220278627,
+          "gain_vs_uncapped_usd": 0.572728113675267
+        },
+        {
+          "value_usd": 9.0,
+          "best_cap": 25,
+          "best_net_usd": 0.955043709951896,
+          "best_resolve_rate": 0.15048416317860935,
+          "uncapped_net_usd": 0.5612954435309554,
+          "gain_vs_uncapped_usd": 0.39374826642094063
+        },
+        {
+          "value_usd": 30.0,
+          "best_cap": 40,
+          "best_net_usd": 4.217228228193915,
+          "best_resolve_rate": 0.16107952770662834,
+          "uncapped_net_usd": 4.074370972986819,
+          "gain_vs_uncapped_usd": 0.14285725520709577
+        }
+      ],
+      "prefix_cache": [
+        {
+          "value_usd": 0.0,
+          "best_cap": 5,
+          "best_net_usd": -0.023795390074811025,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.17625924476322857,
+          "gain_vs_uncapped_usd": 0.15246385468841758
+        },
+        {
+          "value_usd": 0.03,
+          "best_cap": 5,
+          "best_net_usd": -0.023520260444024495,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.17124056543543448,
+          "gain_vs_uncapped_usd": 0.14772030499141
+        },
+        {
+          "value_usd": 0.09,
+          "best_cap": 5,
+          "best_net_usd": -0.022970001182451433,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.16120320677984631,
+          "gain_vs_uncapped_usd": 0.13823320559739488
+        },
+        {
+          "value_usd": 0.3,
+          "best_cap": 5,
+          "best_net_usd": -0.021044093766945715,
+          "best_resolve_rate": 0.009170987692884363,
+          "uncapped_net_usd": -0.12607245148528767,
+          "gain_vs_uncapped_usd": 0.10502835771834196
+        },
+        {
+          "value_usd": 0.9,
+          "best_cap": 20,
+          "best_net_usd": 0.041852629724807903,
+          "best_resolve_rate": 0.14022615105891173,
+          "uncapped_net_usd": -0.025698864929405877,
+          "gain_vs_uncapped_usd": 0.0675514946542138
+        },
+        {
+          "value_usd": 3.0,
+          "best_cap": 30,
+          "best_net_usd": 0.35298091866589615,
+          "best_resolve_rate": 0.15563191103892046,
+          "uncapped_net_usd": 0.3256086880161804,
+          "gain_vs_uncapped_usd": 0.027372230649715695
+        },
+        {
+          "value_usd": 9.0,
+          "best_cap": 90,
+          "best_net_usd": 1.3376503861894795,
+          "best_resolve_rate": 0.16663959517711002,
+          "uncapped_net_usd": 1.3293445535749986,
+          "gain_vs_uncapped_usd": 0.008305832614480925
+        },
+        {
+          "value_usd": 30.0,
+          "best_cap": 200,
+          "best_net_usd": 4.843344439191603,
+          "best_resolve_rate": 0.16723933279190353,
+          "uncapped_net_usd": 4.842420083030862,
+          "gain_vs_uncapped_usd": 0.0009243561607415323
+        }
+      ]
+    }
+  },
+  "restart": {
+    "openhands": {
+      "cap20_k1": {
+        "resolve_rate": 0.0,
+        "mean_cost_usd": 0.16737804260023584,
+        "_cost_units": 55792.680866745286,
+        "instances": 6148
+      },
+      "cap20_k2": {
+        "resolve_rate": 0.0,
+        "mean_cost_usd": 0.3354178497270454,
+        "_cost_units": 111805.94990901514,
+        "instances": 6148
+      },
+      "cap20_k3": {
+        "resolve_rate": 0.0,
+        "mean_cost_usd": 0.5022558482824699,
+        "_cost_units": 167418.61609415663,
+        "instances": 6148
+      },
+      "cap30_k1": {
+        "resolve_rate": 0.0013418998048145738,
+        "mean_cost_usd": 0.2856701457796234,
+        "_cost_units": 95223.38192654113,
+        "instances": 6148
+      },
+      "cap30_k2": {
+        "resolve_rate": 0.0029277813923227064,
+        "mean_cost_usd": 0.5707096557091738,
+        "_cost_units": 190236.5519030579,
+        "instances": 6148
+      },
+      "cap30_k3": {
+        "resolve_rate": 0.004229017566688354,
+        "mean_cost_usd": 0.8544038037918836,
+        "_cost_units": 284801.26793062786,
+        "instances": 6148
+      },
+      "cap50_k1": {
+        "resolve_rate": 0.16440305790500975,
+        "mean_cost_usd": 0.5807212941119063,
+        "_cost_units": 193573.76470396877,
+        "instances": 6148
+      },
+      "cap50_k2": {
+        "resolve_rate": 0.2180790500975927,
+        "mean_cost_usd": 1.0161318788488125,
+        "_cost_units": 338710.62628293753,
+        "instances": 6148
+      },
+      "cap50_k3": {
+        "resolve_rate": 0.24467306441119063,
+        "mean_cost_usd": 1.3997773127897284,
+        "_cost_units": 466592.4375965761,
+        "instances": 6148
+      },
+      "cap75_k1": {
+        "resolve_rate": 0.3959011060507482,
+        "mean_cost_usd": 0.8312605037364793,
+        "_cost_units": 277086.83457882644,
+        "instances": 6148
+      },
+      "cap75_k2": {
+        "resolve_rate": 0.4353854912166558,
+        "mean_cost_usd": 1.0911704630062622,
+        "_cost_units": 363723.48766875407,
+        "instances": 6148
+      },
+      "cap75_k3": {
+        "resolve_rate": 0.4510003253090436,
+        "mean_cost_usd": 1.261173133031067,
+        "_cost_units": 420391.044343689,
+        "instances": 6148
+      },
+      "cap100_k1": {
+        "resolve_rate": 0.4586857514638907,
+        "mean_cost_usd": 0.930528709072056,
+        "_cost_units": 310176.236357352,
+        "instances": 6148
+      },
+      "cap100_k2": {
+        "resolve_rate": 0.47592713077423554,
+        "mean_cost_usd": 1.0616005372641508,
+        "_cost_units": 353866.84575471695,
+        "instances": 6148
+      },
+      "cap100_k3": {
+        "resolve_rate": 0.47771633051398826,
+        "mean_cost_usd": 1.1328522217220032,
+        "_cost_units": 377617.4072406677,
+        "instances": 6148
+      },
+      "cap10000_k1": {
+        "resolve_rate": 0.45726252439817827,
+        "mean_cost_usd": 0.9294044509001912,
+        "_cost_units": 309801.4836333971,
+        "instances": 6148
+      },
+      "cap10000_k2": {
+        "resolve_rate": 0.4766590761223162,
+        "mean_cost_usd": 1.063427386285174,
+        "_cost_units": 354475.7954283913,
+        "instances": 6148
+      },
+      "cap10000_k3": {
+        "resolve_rate": 0.47775699414443723,
+        "mean_cost_usd": 1.134907043290501,
+        "_cost_units": 378302.34776350035,
+        "instances": 6148
+      }
+    },
+    "sweagent": {
+      "cap20_k1": {
+        "resolve_rate": 0.08812518718179095,
+        "mean_cost_usd": 0.08616505387185534,
+        "_cost_units": 28721.68462395178,
+        "instances": 3339
+      },
+      "cap20_k2": {
+        "resolve_rate": 0.10849056603773585,
+        "mean_cost_usd": 0.1347307839763028,
+        "_cost_units": 44910.261325434265,
+        "instances": 3339
+      },
+      "cap20_k3": {
+        "resolve_rate": 0.11171009284216832,
+        "mean_cost_usd": 0.16591341722821207,
+        "_cost_units": 55304.472409404014,
+        "instances": 3339
+      },
+      "cap30_k1": {
+        "resolve_rate": 0.09733453129679545,
+        "mean_cost_usd": 0.11948984646787962,
+        "_cost_units": 39829.94882262654,
+        "instances": 3339
+      },
+      "cap30_k2": {
+        "resolve_rate": 0.11096136567834682,
+        "mean_cost_usd": 0.17037148160377358,
+        "_cost_units": 56790.493867924524,
+        "instances": 3339
+      },
+      "cap30_k3": {
+        "resolve_rate": 0.11223420185684337,
+        "mean_cost_usd": 0.2025339872136119,
+        "_cost_units": 67511.32907120396,
+        "instances": 3339
+      },
+      "cap50_k1": {
+        "resolve_rate": 0.10227613057801738,
+        "mean_cost_usd": 0.1562430830357143,
+        "_cost_units": 52081.02767857142,
+        "instances": 3339
+      },
+      "cap50_k2": {
+        "resolve_rate": 0.10864031147050016,
+        "mean_cost_usd": 0.19232113012690924,
+        "_cost_units": 64107.043375636415,
+        "instances": 3339
+      },
+      "cap50_k3": {
+        "resolve_rate": 0.10587002096436059,
+        "mean_cost_usd": 0.20546011213218776,
+        "_cost_units": 68486.70404406259,
+        "instances": 3339
+      },
+      "cap75_k1": {
+        "resolve_rate": 0.10055405810122792,
+        "mean_cost_usd": 0.17075170640723267,
+        "_cost_units": 56917.23546907756,
+        "instances": 3339
+      },
+      "cap75_k2": {
+        "resolve_rate": 0.10676849356094639,
+        "mean_cost_usd": 0.20077029829290208,
+        "_cost_units": 66923.43276430068,
+        "instances": 3339
+      },
+      "cap75_k3": {
+        "resolve_rate": 0.10601976639712489,
+        "mean_cost_usd": 0.20936012655267294,
+        "_cost_units": 69786.70885089098,
+        "instances": 3339
+      },
+      "cap100_k1": {
+        "resolve_rate": 0.10354896675651393,
+        "mean_cost_usd": 0.18052657017913298,
+        "_cost_units": 60175.52339304433,
+        "instances": 3339
+      },
+      "cap100_k2": {
+        "resolve_rate": 0.10729260257562144,
+        "mean_cost_usd": 0.20309348710411054,
+        "_cost_units": 67697.8290347035,
+        "instances": 3339
+      },
+      "cap100_k3": {
+        "resolve_rate": 0.11028751123090745,
+        "mean_cost_usd": 0.21356351392632525,
+        "_cost_units": 71187.83797544175,
+        "instances": 3339
+      },
+      "cap10000_k1": {
+        "resolve_rate": 0.10512129380053908,
+        "mean_cost_usd": 0.19148321607985175,
+        "_cost_units": 63827.73869328392,
+        "instances": 3339
+      },
+      "cap10000_k2": {
+        "resolve_rate": 0.10684336627732854,
+        "mean_cost_usd": 0.2170545427476415,
+        "_cost_units": 72351.51424921384,
+        "instances": 3339
+      },
+      "cap10000_k3": {
+        "resolve_rate": 0.10729260257562144,
+        "mean_cost_usd": 0.22203923658187333,
+        "_cost_units": 74013.07886062445,
+        "instances": 3339
+      }
+    }
+  }
+}

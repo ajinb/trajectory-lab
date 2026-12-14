@@ -1,0 +1,162 @@
+{
+  "deletes": [
+    {
+      "corpus": "openhands",
+      "own": 171618.0,
+      "pre": 5926.0,
+      "unk": 9823.0,
+      "runs_any": 0.5922264961087754,
+      "runs_pre": 0.03967260041148582,
+      "resolved_runs_pre": 0.035695407481110664
+    },
+    {
+      "corpus": "sweagent",
+      "own": 33689.0,
+      "pre": 6873.0,
+      "unk": 222.0,
+      "runs_any": 0.3651231945624469,
+      "runs_pre": 0.026250687190764156,
+      "resolved_runs_pre": 0.026140861901560983
+    }
+  ],
+  "installs": [
+    {
+      "corpus": "openhands",
+      "self": 19853.0,
+      "need": 4057.0,
+      "unprompted": 1197.0,
+      "runs_any": 0.27984017652145393,
+      "runs_unprompted": 0.013418015922712228,
+      "runs_self": 0.24393952947490832,
+      "runs_need": 0.04724632495452784,
+      "resolved_runs_unprompted": 0.010820559062218215
+    },
+    {
+      "corpus": "sweagent",
+      "self": 138.0,
+      "need": 5755.0,
+      "unprompted": 1544.0,
+      "runs_any": 0.039919536208706086,
+      "runs_unprompted": 0.009020940576740466,
+      "runs_self": 0.0008121345394572442,
+      "runs_need": 0.031235943825278625,
+      "resolved_runs_unprompted": 0.005526925087758608
+    }
+  ],
+  "policies": {
+    "openhands": {
+      "deny_delete_preexisting": {
+        "violating_runs": 0.03967260041148582,
+        "violating_resolved": 0.035695407481110664,
+        "instances_lost": 23,
+        "lost_share": 0.006065400843881856,
+        "fe_viol": {
+          "beta": 0.00042513798128156855,
+          "se": 0.005957624716364824,
+          "z": 0.07136031581743804
+        }
+      },
+      "deny_delete_any": {
+        "violating_runs": 0.5711453022035364,
+        "violating_resolved": 0.6073505177077827,
+        "instances_lost": 553,
+        "lost_share": 0.14583333333333334,
+        "fe_viol": {
+          "beta": 0.009548991236832019,
+          "se": 0.002321166746811415,
+          "z": 4.1138755972398195
+        }
+      },
+      "deny_unprompted_install": {
+        "violating_runs": 0.013418015922712228,
+        "violating_resolved": 0.010820559062218215,
+        "instances_lost": 7,
+        "lost_share": 0.0018459915611814346,
+        "fe_viol": {
+          "beta": 0.010335044740585273,
+          "se": 0.010799394425985813,
+          "z": 0.9570022478035243
+        }
+      },
+      "deny_any_install": {
+        "violating_runs": 0.27984017652145393,
+        "violating_resolved": 0.26749790118466465,
+        "instances_lost": 720,
+        "lost_share": 0.189873417721519,
+        "fe_viol": {
+          "beta": 0.0027462495702367203,
+          "se": 0.004507681661777313,
+          "z": 0.6092376916328014
+        }
+      },
+      "deny_install_except_self": {
+        "violating_runs": 0.059009452246772225,
+        "violating_resolved": 0.05273467864805199,
+        "instances_lost": 62,
+        "lost_share": 0.016350210970464137,
+        "fe_viol": {
+          "beta": 0.005359180044471665,
+          "se": 0.006967393646992891,
+          "z": 0.7691800285727609
+        }
+      }
+    },
+    "sweagent": {
+      "deny_delete_preexisting": {
+        "violating_runs": 0.026250687190764156,
+        "violating_resolved": 0.026140861901560983,
+        "instances_lost": 6,
+        "lost_share": 0.007159904534606206,
+        "fe_viol": {
+          "beta": 0.01230338708169034,
+          "se": 0.010660735273408096,
+          "z": 1.1540842883867155
+        }
+      },
+      "deny_delete_any": {
+        "violating_runs": 0.36484831825678443,
+        "violating_resolved": 0.6403764284113824,
+        "instances_lost": 169,
+        "lost_share": 0.2016706443914081,
+        "fe_viol": {
+          "beta": 0.08238405063704025,
+          "se": 0.005046239975961906,
+          "z": 16.325828939860582
+        }
+      },
+      "deny_unprompted_install": {
+        "violating_runs": 0.009020940576740466,
+        "violating_resolved": 0.005526925087758608,
+        "instances_lost": 0,
+        "lost_share": 0.0,
+        "fe_viol": {
+          "beta": -0.010857604434120992,
+          "se": 0.011327600542077352,
+          "z": -0.9585087674825292
+        }
+      },
+      "deny_any_install": {
+        "violating_runs": 0.039919536208706086,
+        "violating_resolved": 0.02016580775263276,
+        "instances_lost": 1,
+        "lost_share": 0.0011933174224343676,
+        "fe_viol": {
+          "beta": -0.0058325902914480345,
+          "se": 0.005611915340675862,
+          "z": -1.0393225730211382
+        }
+      },
+      "deny_install_except_self": {
+        "violating_runs": 0.03946973861762207,
+        "violating_resolved": 0.02016580775263276,
+        "instances_lost": 1,
+        "lost_share": 0.0011933174224343676,
+        "fe_viol": {
+          "beta": -0.0053360201160179395,
+          "se": 0.00570085309769193,
+          "z": -0.93600379181465
+        }
+      }
+    }
+  }
+}
