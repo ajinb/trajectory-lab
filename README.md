@@ -24,7 +24,8 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 export TRAJLAB_DATA=data TRAJLAB_OUT=out
 .venv/bin/python -m trajlab.run_all     # pass 1: provenance graph, coherence, slices, sandbox categories
 .venv/bin/python -m trajlab.pass2       # pass 2: eviction simulation, utilization, ownership and need
-for s in p1_coherence p2_reuse p2b_eviction p3_economics p4_slices p5_sandbox p5b_sandbox tables_p2345; do
+.venv/bin/python -m trajlab.pass3       # pass 3: v1.1 diagnostics for all five papers
+for s in p1_coherence p2_reuse p2b_eviction p3_economics p4_slices p5_sandbox p5b_sandbox rev1_diagnostics tables_p2345; do
   .venv/bin/python analysis/$s.py
 done
 ```
@@ -37,8 +38,16 @@ The `results/` JSON files are the exact outputs behind the published tables. `pa
 - `trajlab/bashparse.py` is a conservative shell-command parser that extracts reads, writes, deletes and capability categories.
 - `trajlab/analyses.py` builds the context-provenance graph: carrier tokens, invalidation, edit-addressing classes, evidence slices.
 - `trajlab/pass2.py` holds the far-reference eviction simulator, utilization, delete ownership and install need.
+- `trajlab/pass3.py` holds the v1.1 diagnostics: signs of misaddressed edits, batched compaction, deduplicated slices, and cleanup deletes.
 - `analysis/` aggregates with DuckDB and fits within-instance fixed-effects models.
+- `analysis/graphical_abstracts.py` draws the summary charts for papers 2 and 5 from the generated tables (needs matplotlib, which is not in `requirements.txt`).
 - `results/` holds the result files behind every table.
+
+## Changes in v1.1
+
+- Adds `trajlab/pass3.py`, `analysis/rev1_diagnostics.py` and the sample behind paper 1, §5.5 (`paper/samples/`).
+- Fixes `trajlab/pass2.py`: references made in one step were served in an order that depended on Python's hash seed. OpenHands LRU miss ratios move by up to 0.2 points.
+- Each revised paper lists its own corrections under *Version History*.
 
 ## Licence
 

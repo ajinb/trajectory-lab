@@ -60,7 +60,9 @@ def simulate2(refs, sizes, kinds, policy, budget, admit=None):
     cache = OrderedDict()
     used = 0
     for t in range(n):
-        for o in refs[t]:
+        # ascending order: among observations referenced in one step, the newest ends up most
+        # recent. Iterating the raw set made LRU ties depend on the string-hash seed.
+        for o in sorted(refs[t]):
             if t - o < 2:
                 continue
             far += 1

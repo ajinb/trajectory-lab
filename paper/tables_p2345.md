@@ -43,13 +43,13 @@
 | Policy | OH 32k | OH 128k | OH 512k | SA 32k | SA 128k | SA 512k |
 |---|---:|---:|---:|---:|---:|---:|
 | FIFO | 42.7% | 4.3% | 0.0% | 15.2% | 0.0% | 0.0% |
-| LRU | 42.1% | 3.0% | 0.0% | 3.2% | 0.0% | 0.0% |
+| LRU | 41.9% | 2.9% | 0.0% | 3.2% | 0.0% | 0.0% |
 | Clairvoyant (furthest next use) | 28.5% | 0.7% | 0.0% | 3.0% | 0.0% | 0.0% |
-| LRU, tests transient | 33.4% | 9.7% | 9.4% | 3.6% | 0.6% | 0.6% |
-| LRU, >8k chars transient | 31.6% | 18.7% | 18.6% | 3.6% | 1.1% | 1.1% |
+| LRU, tests transient | 33.3% | 9.7% | 9.4% | 3.6% | 0.6% | 0.6% |
+| LRU, >8k chars transient | 31.5% | 18.7% | 18.6% | 3.6% | 1.1% | 1.1% |
 | LRU, tests or >8k transient | 31.8% | 22.3% | 22.3% | 4.0% | 1.6% | 1.6% |
 | LRU, executions transient | 40.8% | 22.2% | 22.0% | 13.3% | 10.7% | 10.7% |
-| LRU, shell inspection transient | 48.3% | 16.5% | 14.7% | 10.7% | 8.0% | 8.0% |
+| LRU, shell inspection transient | 48.1% | 16.5% | 14.7% | 10.7% | 8.0% | 8.0% |
 | Last-1 observations (masking) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | Last-3 observations (masking) | 82.3% | 82.3% | 82.3% | 61.0% | 61.0% | 61.0% |
 | Last-10 observations (masking) | 52.6% | 52.6% | 52.6% | 32.5% | 32.5% | 32.5% |
@@ -58,11 +58,11 @@
 
 | Corpus | Budget | Rule chosen on half A | FIFO (B) | LRU (B) | Chosen rule (B) | Clairvoyant (B) | Share of LRU–clairvoyant gap closed |
 |---|---:|---|---:|---:|---:|---:|---:|
-| SWE-agent | 32k | transient_test | 15.4% | 3.2% | 3.6% | 3.0% | -171% |
+| SWE-agent | 32k | transient_test | 15.4% | 3.3% | 3.6% | 3.0% | -160% |
 | SWE-agent | 128k | transient_test | 0.0% | 0.0% | 0.6% | 0.0% | — |
 | SWE-agent | 512k | transient_test | 0.0% | 0.0% | 0.6% | 0.0% | — |
-| OpenHands | 32k | transient_large | 42.5% | 41.8% | 31.4% | 28.2% | 77% |
-| OpenHands | 128k | transient_test | 4.3% | 2.9% | 9.5% | 0.7% | -302% |
+| OpenHands | 32k | transient_large | 42.5% | 41.6% | 31.4% | 28.2% | 77% |
+| OpenHands | 128k | transient_test | 4.3% | 2.8% | 9.5% | 0.7% | -308% |
 | OpenHands | 512k | transient_test | 0.0% | 0.0% | 9.2% | 0.0% | — |
 
 ### p2_t6
@@ -252,8 +252,8 @@
 
 | Corpus | Deletes of agent-created files | Deletes of pre-existing files | Unknown | Runs deleting anything | Runs deleting a pre-existing file |
 |---|---:|---:|---:|---:|---:|
-| OpenHands | 171,618 | 5,926 | 9,823 | 59.2% | 4.0% |
 | SWE-agent | 33,689 | 6,873 | 222 | 36.5% | 2.6% |
+| OpenHands | 171,618 | 5,926 | 9,823 | 59.2% | 4.0% |
 
 ### p5_t4
 
@@ -276,4 +276,63 @@
 | SWE-agent | Deny any install | 4.0% | 2.0% | 1 (0.1%) | -0.006 (0.006) |
 | SWE-agent | Deny installs except the repository itself | 3.9% | 2.0% | 1 (0.1%) | -0.005 (0.006) |
 | SWE-agent | Deny unprompted installs only | 0.9% | 0.6% | 0 (0.0%) | -0.011 (0.011) |
+
+### p1_model_target
+
+| Model | Target | Fresh | Stale, shifted | Stale, unshifted | Blind |
+|---|---|---|---|---|---|
+| Llama 8B | source | 23.0% [22.2, 23.8] (n=10,160) | 25.6% [19.6, 32.7] (n=168) | 53.0% [47.2, 58.8] (n=279) | 29.7% [25.6, 34.2] (n=427) |
+| Llama 8B | scratch | 11.2% [10.6, 11.8] (n=11,992) | 0.9% [0.2, 3.1] (n=228) | 7.1% [1.3, 31.5] (n=14) | 69.5% [63.8, 74.7] (n=269) |
+| Llama 70B | source | 20.8% [20.6, 20.9] (n=165,218) | 39.5% [37.8, 41.2] (n=3,253) | 47.1% [45.6, 48.6] (n=4,038) | 38.3% [37.0, 39.6] (n=5,499) |
+| Llama 70B | scratch | 10.7% [10.5, 10.9] (n=151,921) | 4.1% [3.3, 5.1] (n=1,828) | 20.3% [14.2, 28.3] (n=123) | 53.9% [52.4, 55.4] (n=4,126) |
+| Llama 405B | source | 20.2% [18.9, 21.6] (n=3,405) | 13.8% [8.9, 20.8] (n=130) | 69.0% [57.5, 78.6] (n=71) | 26.1% [19.0, 34.6] (n=119) |
+| Llama 405B | scratch | 10.1% [9.3, 11.1] (n=4,225) | 81.1% [68.6, 89.4] (n=53) | — | 42.1% [27.9, 57.8] (n=38) |
+
+### p1_lint
+
+| Class | First attempts | Failure | Fails and repeats a line just outside the range | Fails and reasoning names another file | Fails with neither sign |
+|---|---:|---:|---:|---:|---:|
+| Fresh | 178,783 | 20.9% | 5.8% | 1.2% | 14.0% |
+| Stale, shifted | 3,551 | 37.9% | 17.7% | 0.3% | 19.9% |
+| Stale, unshifted | 4,388 | 47.8% | 5.0% | 19.5% | 23.7% |
+| Partly seen | 1,502 | 25.4% | 7.3% | 1.9% | 16.4% |
+| Blind | 6,045 | 37.5% | 2.7% | 8.9% | 25.9% |
+
+### p2_batched
+
+| Budget | Policy | OH miss ratio | OH evictions / run | OH re-read uncached | SA miss ratio | SA evictions / run | SA re-read uncached |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 32k | LRU, evict every step | 41.9% | 17.2 | 25.4% | 3.2% | 5.5 | 31.1% |
+| 32k | LRU, compact to 75% of budget | 46.5% | 6.4 | 7.8% | 4.8% | 1.6 | 7.4% |
+| 32k | LRU, compact to 50% of budget | 51.0% | 4.7 | 3.4% | 8.2% | 1.0 | 3.4% |
+| 128k | LRU, evict every step | 2.9% | 4.9 | 10.1% | 0.0% | 0.0 | 0.2% |
+| 128k | LRU, compact to 75% of budget | 5.3% | 1.2 | 2.4% | 0.0% | 0.0 | 0.0% |
+| 128k | LRU, compact to 50% of budget | 9.0% | 0.9 | 1.2% | 0.0% | 0.0 | 0.0% |
+
+### p3_weighting
+
+| Corpus | Runs | Run-weighted | Instance-weighted | Instances with 5–20 runs | Instances with more than 20 runs |
+|---|---:|---:|---:|---:|---:|
+| OpenHands | 66,589 | 47.9% | 47.6% | 47.4% (5,970) | 52.1% (178) |
+| SWE-agent | 79,328 | 16.9% | 10.3% | 3.4% (2,332) | 26.5% (1,007) |
+
+### p4_dedup
+
+| Corpus | Runs with a patch | Median patch mutations | Median trace tokens | Median slice tokens | Slice / trace, median | Slice / trace, p90 | Closure / trace, median |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| OpenHands | 66,960 | 4 | 55,198 | 11,873 | 22.5% | 47.9% | 37.7% |
+| SWE-agent | 69,707 | 2 | 10,833 | 1,727 | 17.8% | 42.8% | 33.5% |
+
+### p5_cleanup
+
+| Corpus | Policy | Runs denied | Resolved runs denied | Solvable instances lost |
+|---|---|---:|---:|---:|
+| OpenHands | Deny any delete | 59.2% | 62.4% | 659 (17.4%) |
+| OpenHands | Deny any delete, cleanup set aside | 3.3% | 2.5% | 16 (0.4%) |
+| OpenHands | Deny deleting pre-existing files | 4.0% | 3.6% | 23 (0.6%) |
+| OpenHands | Deny deleting pre-existing files, cleanup set aside | 1.4% | 1.1% | 11 (0.3%) |
+| SWE-agent | Deny any delete | 36.5% | 64.1% | 169 (20.2%) |
+| SWE-agent | Deny any delete, cleanup set aside | 4.7% | 0.7% | 5 (0.6%) |
+| SWE-agent | Deny deleting pre-existing files | 2.6% | 2.6% | 6 (0.7%) |
+| SWE-agent | Deny deleting pre-existing files, cleanup set aside | 0.9% | 0.3% | 3 (0.4%) |
 

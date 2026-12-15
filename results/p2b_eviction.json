@@ -6,20 +6,20 @@
       "far_share": 0.49935241912769107,
       "miss_ratio_far": {
         "fifo@32000": 0.152434695356395,
-        "lru@32000": 0.03152196682987903,
+        "lru@32000": 0.03166216589625106,
         "belady@32000": 0.030192521031897734,
-        "lru+transient_test@32000": 0.035863247222306,
-        "lru+transient_large@32000": 0.03602219383825103,
-        "lru+transient_test_or_large@32000": 0.04030397113855499,
-        "lru+transient_exec@32000": 0.1327652554109096,
-        "lru+transient_inspect@32000": 0.10666377574018178,
+        "lru+transient_test@32000": 0.03599529518016803,
+        "lru+transient_large@32000": 0.03617217423483507,
+        "lru+transient_test_or_large@32000": 0.04045313642428802,
+        "lru+transient_exec@32000": 0.13293887402217264,
+        "lru+transient_inspect@32000": 0.10677789125932181,
         "fifo@128000": 0.00027958302189306236,
-        "lru@128000": 6.357864637801418e-05,
+        "lru@128000": 6.602397893101473e-05,
         "belady@128000": 5.7872870421012906e-05,
-        "lru+transient_test@128000": 0.006220110903982387,
+        "lru+transient_test@128000": 0.006222556236535387,
         "lru+transient_large@128000": 0.01089232630191543,
         "lru+transient_test_or_large@128000": 0.015554760369636468,
-        "lru+transient_exec@128000": 0.10675751348804681,
+        "lru+transient_exec@128000": 0.10675995882059981,
         "lru+transient_inspect@128000": 0.0802452179484149,
         "fifo@512000": 0.0,
         "lru@512000": 0.0,
@@ -40,21 +40,21 @@
       "far_share": 0.8120897649080189,
       "miss_ratio_far": {
         "fifo@32000": 0.42726400914921037,
-        "lru@32000": 0.4207761865416282,
+        "lru@32000": 0.41893097222216547,
         "belady@32000": 0.2849836758495379,
-        "lru+transient_test@32000": 0.333591990407066,
-        "lru+transient_large@32000": 0.3158257381777159,
-        "lru+transient_test_or_large@32000": 0.3183387183882693,
-        "lru+transient_exec@32000": 0.40845399794845966,
-        "lru+transient_inspect@32000": 0.48261117177786944,
+        "lru+transient_test@32000": 0.3325419626130143,
+        "lru+transient_large@32000": 0.3152943873186624,
+        "lru+transient_test_or_large@32000": 0.3181456113948662,
+        "lru+transient_exec@32000": 0.4077509358602685,
+        "lru+transient_inspect@32000": 0.48086039863443236,
         "fifo@128000": 0.043373029971377375,
-        "lru@128000": 0.029570172723780274,
+        "lru@128000": 0.02921911865532119,
         "belady@128000": 0.007160767091297634,
-        "lru+transient_test@128000": 0.0971341804693195,
-        "lru+transient_large@128000": 0.18669562317616442,
-        "lru+transient_test_or_large@128000": 0.22298529238810935,
-        "lru+transient_exec@128000": 0.22154005620953457,
-        "lru+transient_inspect@128000": 0.1654193753772366,
+        "lru+transient_test@128000": 0.09712886559794143,
+        "lru+transient_large@128000": 0.18669521433990455,
+        "lru+transient_test_or_large@128000": 0.22298515610935607,
+        "lru+transient_exec@128000": 0.2215380120282353,
+        "lru+transient_inspect@128000": 0.16517325594880608,
         "fifo@512000": 0.0,
         "lru@512000": 0.0,
         "belady@512000": 0.0,
@@ -74,25 +74,25 @@
       "32000": {
         "chosen": "lru+transient_test",
         "A": {
-          "lru+transient_exec": 0.1337710170258846,
-          "lru+transient_inspect": 0.10429452939605952,
-          "lru+transient_large": 0.03636511376846323,
-          "lru+transient_test": 0.03551274163672032,
-          "lru+transient_test_or_large": 0.041237233074028684
+          "lru+transient_exec": 0.13389704870295163,
+          "lru+transient_inspect": 0.10442221938466692,
+          "lru+transient_large": 0.03650109531477241,
+          "lru+transient_test": 0.03564540655994879,
+          "lru+transient_test_or_large": 0.04137321462033786
         },
         "B_fifo": 0.15431609928759674,
-        "B_lru": 0.03247334098530949,
-        "B_adm": 0.036202076293194656,
+        "B_lru": 0.03261761707202904,
+        "B_adm": 0.03633352783887247,
         "B_belady": 0.03029316900821412,
-        "gap_closed": -1.7102941176470559
+        "gap_closed": -1.5986206896551711
       },
       "128000": {
         "chosen": "lru+transient_test",
         "A": {
-          "lru+transient_exec": 0.10809372113501475,
+          "lru+transient_exec": 0.10809869606963582,
           "lru+transient_inspect": 0.07889582984396946,
           "lru+transient_large": 0.012047633340685182,
-          "lru+transient_test": 0.00659842161907589,
+          "lru+transient_test": 0.006603396553696956,
           "lru+transient_test_or_large": 0.017299505988992128
         },
         "B_fifo": 0.000498554032997544,
@@ -121,32 +121,32 @@
       "32000": {
         "chosen": "lru+transient_large",
         "A": {
-          "lru+transient_exec": 0.4091800731821991,
-          "lru+transient_inspect": 0.4850129125016183,
-          "lru+transient_large": 0.31761374244499413,
-          "lru+transient_test": 0.3354808288531382,
-          "lru+transient_test_or_large": 0.3207988716040802
+          "lru+transient_exec": 0.40859815886124684,
+          "lru+transient_inspect": 0.48325544948452204,
+          "lru+transient_large": 0.31707734554399447,
+          "lru+transient_test": 0.33451951184611295,
+          "lru+transient_test_or_large": 0.32060453675122824
         },
         "B_fifo": 0.42519520432949137,
-        "B_lru": 0.4183998478049461,
-        "B_adm": 0.3140377587642983,
+        "B_lru": 0.41647015407023646,
+        "B_adm": 0.3135114538770491,
         "B_belady": 0.2821258574599561,
-        "gap_closed": 0.7658254431124069
+        "gap_closed": 0.7663793907966221
       },
       "128000": {
         "chosen": "lru+transient_test",
         "A": {
-          "lru+transient_exec": 0.22237957984968348,
-          "lru+transient_inspect": 0.1658622075948677,
-          "lru+transient_large": 0.18964492324045873,
-          "lru+transient_test": 0.0992495076895821,
-          "lru+transient_test_or_large": 0.22668683606233433
+          "lru+transient_exec": 0.2223738561022643,
+          "lru+transient_inspect": 0.1655861049217414,
+          "lru+transient_large": 0.18964437812165688,
+          "lru+transient_test": 0.09924051322935193,
+          "lru+transient_test_or_large": 0.22668629094353251
         },
         "B_fifo": 0.04263641953504193,
-        "B_lru": 0.02879795343441876,
-        "B_adm": 0.09501888265281648,
+        "B_lru": 0.028498687372171417,
+        "B_adm": 0.095017247319143,
         "B_belady": 0.006881211542403112,
-        "gap_closed": -3.0214768939959216
+        "gap_closed": -3.0770734044431
       },
       "512000": {
         "chosen": "lru+transient_test",
@@ -425,13 +425,13 @@
       "corpus": "sweagent",
       "tok_util": 0.11071315010683051,
       "line_util": 0.15674388742782222,
-      "unused_line_char_share": 0.8317702486999122
+      "unused_line_char_share": 0.8317702486998977
     },
     {
       "corpus": "openhands",
       "tok_util": 0.10936805742445763,
       "line_util": 0.20392835684275598,
-      "unused_line_char_share": 0.7522549951377804
+      "unused_line_char_share": 0.7522549951377809
     }
   ]
 }

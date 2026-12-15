@@ -1,15 +1,6 @@
 {
   "deletes": [
     {
-      "corpus": "openhands",
-      "own": 171618.0,
-      "pre": 5926.0,
-      "unk": 9823.0,
-      "runs_any": 0.5922264961087754,
-      "runs_pre": 0.03967260041148582,
-      "resolved_runs_pre": 0.035695407481110664
-    },
-    {
       "corpus": "sweagent",
       "own": 33689.0,
       "pre": 6873.0,
@@ -17,6 +8,15 @@
       "runs_any": 0.3651231945624469,
       "runs_pre": 0.026250687190764156,
       "resolved_runs_pre": 0.026140861901560983
+    },
+    {
+      "corpus": "openhands",
+      "own": 171618.0,
+      "pre": 5926.0,
+      "unk": 9823.0,
+      "runs_any": 0.5922264961087754,
+      "runs_pre": 0.03967260041148582,
+      "resolved_runs_pre": 0.035695407481110664
     }
   ],
   "installs": [

@@ -1,9 +1,9 @@
 ---
 title: "The Price of Persistence: Cost per Resolved Issue, the Failure Tax, and Value-Optimal Step Caps in 147,000 Coding-Agent Runs"
-description: "Failed runs absorb 58–92% of coding-agent spend. Whether a step cap pays depends on when a scaffold resolves issues, and on what a fix is worth."
+description: "Failed runs absorb 58–92% of coding-agent spend. Whether a step cap pays depends on when the agent resolves issues, and on what a fix is worth."
 authors: ["Ajin Baby"]
 pubDate: "2026-12-14"
-version: "v1.0"
+version: "v1.1"
 status: "preprint"
 keywords: ["coding agents", "LLM inference cost", "prompt caching", "optimal stopping", "step limits", "agent economics", "SWE-bench", "FinOps"]
 pdf: "/research/price-of-persistence.pdf"
@@ -15,7 +15,7 @@ code:
 
 ## Abstract
 
-Organizations now pay for coding agents by the token, but they decide whether to deploy them by the issue. This paper connects the two. We replay the token stream of 147,109 real runs from two public corpora: 67,074 OpenHands runs with one model and 80,035 SWE-agent runs with three. We price each step under a no-cache tariff and a prefix-cache tariff, and report what an agent costs per *resolved* issue rather than per run. Four results follow. **First, most of the money buys failure.** Unresolved runs absorb 58% of OpenHands spend and 92% of SWE-agent spend, and an unresolved SWE-agent run costs 2.3 times a resolved one. **Second, prefix caching cuts the bill by 81–85%**, which moves the break-even value of a resolved issue from $12.57 to $1.94 (OpenHands) and from $5.64 to $1.05 (SWE-agent) at an illustrative $3 per million input tokens. **Third, whether a step cap pays depends on *when* a scaffold resolves issues, not on how long its runs are.** OpenHands resolves almost nothing before step 30, so every cap below 80 steps destroys value. SWE-agent resolves a quarter of its successes in the first ten steps. A 15-step cap keeps 70% of its resolutions at 38% of its cost and halves the break-even value to $0.57. **Fourth, cap-and-restart can beat continuation.** For SWE-agent, capping at 20 steps and allowing a second attempt when the first ends without a patch matches the uncapped resolve rate at 29% lower cost. For OpenHands no restart policy comes close. The value-optimal cap is a function of the ratio between what a fix is worth and what a token costs. We give the curve for both scaffolds, and a procedure any team can run on its own traces.
+Organizations now pay for coding agents by the token, but they decide whether to deploy them by the issue. This paper connects the two. We replay the token stream of 147,109 real runs from two public corpora: 67,074 OpenHands runs with one model and 80,035 SWE-agent runs with three. We price each step under a no-cache tariff and a prefix-cache tariff, and report what an agent costs per *resolved* issue rather than per run. Four results follow. **First, most of the money buys failure.** Unresolved runs absorb 58% of OpenHands spend and 92% of SWE-agent spend, and an unresolved SWE-agent run costs 2.3 times a resolved one. **Second, prefix caching cuts the bill by 81–85%**, which moves the break-even value of a resolved issue from $12.57 to $1.94 (OpenHands) and from $5.64 to $1.05 (SWE-agent) at an illustrative $3 per million input tokens. **Third, whether a step cap pays depends on *when* an agent resolves issues, not on how long its runs are.** OpenHands resolves almost nothing before step 30, so every cap below 80 steps destroys value. SWE-agent reaches 39% of its successes within ten steps. A 15-step cap keeps 70% of its resolutions at 38% of its cost and halves the break-even value to $0.57. **Fourth, cap-and-restart can beat continuation.** For SWE-agent, capping at 20 steps and allowing a second attempt when the first ends without a patch matches the uncapped resolve rate at 29% lower cost. For OpenHands no restart policy comes close. The value-optimal cap is a function of the ratio between what a fix is worth and what a token costs. We give the curve for both scaffolds, and a procedure any team can run on its own traces.
 
 **Keywords:** coding agents, LLM inference cost, prompt caching, optimal stopping, step limits, agent economics, SWE-bench, FinOps.
 
@@ -39,7 +39,7 @@ The contribution is a measurement and a procedure. The measurement is the cost, 
 
 Both corpora are public on Hugging Face under CC BY 4.0. **OpenHands** (`nebius/SWE-rebench-openhands-trajectories`) holds 67,074 runs of OpenHands v0.54 [2] driven by Qwen3-Coder-480B on 6,306 SWE-rebench instances [3], [13]. **SWE-agent** (`nebius/SWE-agent-trajectories`) holds 80,036 runs of SWE-agent [1] driven by fine-tuned Llama-family models on 3,591 instances [14]. One SWE-agent run could not be parsed and is dropped. Each run carries a binary label: whether the final patch passed the instance's tests. We call that *resolved*. We call a run *submitted* when it ended with a patch rather than by exhausting its budget or failing.
 
-The two corpora are not a controlled comparison: they differ in scaffold, model and task pool. We compare them descriptively and draw every within-corpus conclusion from that corpus alone. The same corpora and parser underlie a companion study of context provenance [4].
+The two corpora are not a controlled comparison: they differ in scaffold, model and task pool. We compare them descriptively and draw every within-corpus conclusion from that corpus alone. Where we name a scaffold below, we mean the scaffold together with the models that ran in it. The same corpora and parser underlie a companion study of context provenance [4].
 
 ## 3. Cost Model
 
@@ -104,9 +104,17 @@ Because the model is linear in price, the dollar values in Table 5 really stand 
 
 ### 4.5 Restart versus continuation
 
-A cap need not end the attempt on a task. The agent can start over with a fresh context. We simulate cap-and-restart policies by resampling real runs. For each instance with at least five runs (6,148 OpenHands and 3,339 SWE-agent instances), an attempt draws a run at random from that instance's pool. It pays for the first *c* steps of that run. If the run submitted a patch within *c* steps, the sequence stops with that run's outcome. Otherwise a new attempt is drawn, up to *k* attempts. Each instance is simulated four times, and rates are averaged over instances, so they are instance-weighted and differ from the run-weighted rates above. With about 13,000 to 25,000 simulated sequences per policy, the Monte Carlo standard error of a resolve rate is about 0.3 percentage points.
+A cap need not end the attempt on a task. The agent can start over with a fresh context. We simulate cap-and-restart policies by resampling real runs. For each instance with at least five runs (6,148 OpenHands and 3,339 SWE-agent instances), an attempt draws a run at random from that instance's pool. It pays for the first *c* steps of that run. If the run submitted a patch within *c* steps, the sequence stops with that run's outcome. Otherwise a new attempt is drawn, up to *k* attempts. Each instance is simulated four times, and rates are averaged over instances, so they are instance-weighted. With about 13,000 to 25,000 simulated sequences per policy, the Monte Carlo standard error of a resolve rate is about 0.3 percentage points.
 
-**Table 6. Cap-and-restart policies (prefix cache, $3/Mtok anchor).**
+The weighting matters for SWE-agent. Its uncapped resolve rate is 16.7% in Table 1 and 10.5% in Table 7, and Table 6 shows why. Both columns use the same runs, from instances with at least five runs.
+
+**Table 6. The same runs, weighted by run and by instance.** The last two columns give the mean resolve rate per instance, with the number of instances in parentheses.
+
+{{p3_weighting}}
+
+The five-run filter is not the cause: the run-weighted rate on the filtered sample is 16.9%. The cause is that the SWE-agent corpus holds more runs for the instances its agents can solve. Instances with more than 20 runs resolve 26.5% of the time on average, against 3.4% for the rest, so counting each instance once lowers the average to 10.3%. The simulated 10.5% matches that within Monte Carlo error. OpenHands has no such imbalance. Its uncapped rate in Table 7 (45.7%) is a little below the 47.6% here for a different reason: the simulation credits a resolution only when the run ended by submitting a patch, and some OpenHands runs resolved the issue but stopped at the step limit. The comparisons in Table 7 are unaffected, because every policy is simulated on the same instances with the same weights.
+
+**Table 7. Cap-and-restart policies (prefix cache, $3/Mtok anchor).**
 
 {{p3_t5}}
 
@@ -128,13 +136,13 @@ This differs from *Continue or Restart?* [8], which found continuation better in
 
 **Token estimates.** Tokens are estimated from characters, not from a tokenizer, and neither corpus records the billed counts. The characters-per-token ratio for code varies by tokenizer, which scales costs but changes no ratio between policies.
 
-**Idealized caching.** The prefix-cache tariff assumes every prefix is still cached at the next step. Real caches expire and evict [7], [17], so real savings are smaller.
+**Idealized caching.** The prefix-cache tariff assumes every prefix is still cached at the next step. Real caches expire and evict [7], [17], so the 81–85% saving is an upper bound. The same idealization probably understates what a cap saves. When a cached prefix is lost, the next step pays full price for everything before it, and that costs most late in a long run, which is the part a cap removes.
 
 **Counterfactual truncation.** A capped run is assumed to resolve nothing. An agent that knows its budget might behave differently, for example by submitting earlier [12]. This makes Table 4 conservative for caps that an agent is told about.
 
-**Restart independence.** The restart simulation draws attempts independently from a pool of real runs on the same instance. A real restart might reuse what the first attempt learned, which would favor restart.
+**Restart independence.** The restart simulation draws attempts independently from a pool of real runs on the same instance. This assumes a restarted agent samples a new trajectory, as the repeated runs in these corpora did. An agent run deterministically, at temperature zero, could repeat its first attempt and gain nothing from a restart. A real restart might reuse what the first attempt learned, which would favor restart.
 
-**Generality.** Two scaffolds, four models, and Python repositories. The procedure transfers, but the curves do not.
+**Generality.** Two scaffolds, four models, and Python repositories. Scaffold and model family are confounded: OpenHands runs use a Qwen model and SWE-agent runs use Llama fine-tunes. Differences between the corpora describe these two pairings and should not be read as scaffold effects. The procedure transfers, but the curves do not.
 
 ## 7. Conclusion
 
@@ -142,7 +150,7 @@ In two large public corpora, most of the money spent on coding agents buys failu
 
 ## Data Availability
 
-Both corpora are public on Hugging Face under CC BY 4.0 [13], [14]. The parser, the cost model, the cap and restart simulations, and the JSON result file behind every table are in the companion repository [18]. Running `trajlab.run_all`, then `analysis/p3_economics.py` and `analysis/tables_p2345.py`, regenerates every number in this paper. The restart simulation uses a fixed random seed.
+Both corpora are public on Hugging Face under CC BY 4.0 [13], [14]. The parser, the cost model, the cap and restart simulations, and the JSON result file behind every table are in the companion repository [18]. Running `trajlab.run_all`, then `analysis/p3_economics.py`, `analysis/rev1_diagnostics.py` (which also needs `trajlab.pass3`) and `analysis/tables_p2345.py`, regenerates every number in this paper. The restart simulation uses a fixed random seed.
 
 ## Use of AI Tools
 
@@ -151,6 +159,10 @@ The author used Claude (Anthropic) to help write analysis code, draft and edit t
 ## Conflicts of Interest
 
 The author works in industry. This research was done independently, without employer funding, data or systems. The author maintains the open-source companion repository.
+
+## Version History
+
+**v1.1 (December 2026).** Adds Table 6, which reconciles the run-weighted and instance-weighted resolve rates. Corrects the abstract: SWE-agent reaches 39% of its successes within ten steps, not a quarter.
 
 ## References
 

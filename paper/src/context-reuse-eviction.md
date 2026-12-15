@@ -3,7 +3,7 @@ title: "Never Used Again: Reuse Distance, Utilization and Eviction Policies for 
 description: "Coding agents reuse about 11% of the identifiers they read. LRU nears a clairvoyant policy at modest budgets; last-N masking does not, and admission rules depend on budget."
 authors: ["Ajin Baby"]
 pubDate: "2026-12-14"
-version: "v1.0"
+version: "v1.1"
 status: "preprint"
 keywords: ["context engineering", "coding agents", "context management", "cache replacement", "reuse distance", "observation masking", "agent trajectories", "LLM agents"]
 pdf: "/research/context-reuse-eviction.pdf"
@@ -15,7 +15,7 @@ code:
 
 ## Abstract
 
-An LLM agent's context window is a cache. Tool observations enter it, and the agent later reuses some of what they contain. Context-management methods decide what to keep: last-N observation masking, summarization, and dependency-based selection. They are usually judged by end-task accuracy on a few hundred runs. We take the systems view instead and treat a run as a *reference stream*. Every observation is an object of known size. Every later reuse of its content is a reference. We extract these streams from 147,110 real runs in two public corpora of coding-agent trajectories: 6.4 million observations and 11.5 million references. We then measure reuse distance and utilization, and replay the streams through classical replacement policies, from FIFO and LRU to a clairvoyant furthest-next-use policy. Five findings follow. **(1) Agents use little of what they read.** About 11% of the identifiers an observation brings into context are ever reused, and 75–83% of observation characters sit in lines from which nothing is reused. **(2) Reuse is mostly immediate in one scaffold and mostly distant in the other.** In SWE-agent half of all references are to the observation just returned. In OpenHands 81% reach further back, and a referenced observation stays in use over a median span of 8 steps. **(3) Plain LRU is close to clairvoyant at modest budgets.** With a 128,000-character budget, LRU loses 3.0% of distant references in OpenHands and essentially none in SWE-agent. **(4) Last-N masking is a poor cache.** Keeping the last ten observations loses 53% and 32% of distant references, more than LRU does with only 32,000 characters. **(5) Admission rules are budget-dependent.** Refusing to retain large outputs, chosen on one half of the tasks, closes 77% of the gap between LRU and the clairvoyant policy at a 32,000-character budget on the other half. The same rule triples the loss at 128,000 characters. We discuss what this means for context managers, and the tension with prefix caching, which penalizes any change to earlier context.
+An LLM agent's context window is a cache. Tool observations enter it, and the agent later reuses some of what they contain. Context-management methods decide what to keep: last-N observation masking, summarization, and dependency-based selection. They are usually judged by end-task accuracy on a few hundred runs. We take the systems view instead and treat a run as a *reference stream*. Every observation is an object of known size. Every later reuse of its content is a reference. We extract these streams from 147,110 real runs in two public corpora of coding-agent trajectories: 6.4 million observations and 11.5 million references. We then measure reuse distance and utilization, and replay the streams through classical replacement policies, from FIFO and LRU to a clairvoyant furthest-next-use policy. Five findings follow. **(1) Agents use little of what they read.** About 11% of the identifiers that observations introduce (names of four or more characters not already in the task text) are ever reused, and 75–83% of observation characters sit in lines from which nothing is reused. **(2) Reuse is mostly immediate in one scaffold and mostly distant in the other.** In SWE-agent half of all references are to the observation just returned. In OpenHands 81% reach further back, and a referenced observation stays in use over a median span of 8 steps. **(3) Plain LRU is close to clairvoyant at modest budgets.** With a 128,000-character budget, LRU loses 2.9% of distant references in OpenHands and essentially none in SWE-agent. Evicting at every step would break prefix caching, but compacting in batches to half the budget needs about one eviction per run and still loses only 9.0%. **(4) Last-N masking is a poor cache.** Keeping the last ten observations loses 53% and 32% of distant references, more than LRU does with only 32,000 characters. **(5) Admission rules are budget-dependent.** Refusing to retain large outputs, chosen on one half of the tasks, closes 77% of the gap between LRU and the clairvoyant policy at a 32,000-character budget on the other half. At 128,000 characters the same rule raises the loss from 2.9% to 18.7%. A lost reference is an opportunity for a re-read, not a failed task, so these figures bound the repair work a policy creates and do not predict accuracy.
 
 **Keywords:** context engineering, coding agents, context management, cache replacement, reuse distance, observation masking, agent trajectories, LLM agents.
 
@@ -56,6 +56,7 @@ We replay each run's far-reference stream through a cache whose capacity is a bu
 - **FIFO** evicts the oldest observation. **LRU** evicts the least recently referenced.
 - **Clairvoyant** evicts the observation whose next far reference is furthest in the future, breaking ties toward the larger. This is Belady's rule [7]. With objects of different sizes it is a strong heuristic, not a proven optimum, so we use it as a reference point rather than a bound.
 - **Last-N masking** keeps the N most recent observations regardless of size, as in observation masking [4].
+- **LRU with batched compaction** evicts nothing until the budget overflows, then evicts in LRU order down to a low-water mark of 75% or 50% of the budget. Plain LRU evicts just enough at every step once the cache is full. That is the standard baseline for miss ratios, but each eviction changes earlier context and so invalidates the provider's prefix cache from that point on. For both we count evictions and the share of observation characters that would have to be re-read uncached because they sit after the earliest evicted observation.
 - **LRU with an admission rule** keeps a class of observation for the next step only (we call it *transient*) and never retains it after that. Classes: test outputs, outputs over 8,000 characters, either of those, all executions (tests and scripts), and shell inspection output.
 
 To keep admission rules honest, we split instances into two halves by a hash of their identifier, choose the best rule for each corpus and budget on half A, and report its effect on half B.
@@ -88,7 +89,7 @@ Overall, **75% of OpenHands observation characters and 83% of SWE-agent observat
 
 {{p2_t3}}
 
-SWE-agent's stream is nearly memoryless. Half of all references are to the observation just returned, 92.7% of referenced observations are first used at the very next step, and the 99th-percentile span is 28 steps. Its interface re-displays the current window after every action, so recent context is always fresh. OpenHands is the opposite: 81% of references reach two or more steps back, and a referenced observation stays in use for a median of 8 steps and a 90th percentile of 42. This is the access pattern that makes context management hard, and it comes from the scaffold as much as from the model.
+SWE-agent's stream is nearly memoryless. Half of all references are to the observation just returned, 92.7% of referenced observations are first used at the very next step, and the 99th-percentile span is 28 steps. Its interface re-displays the current window after every action, so recent context is always fresh. OpenHands is the opposite: 81% of references reach two or more steps back, and a referenced observation stays in use for a median of 8 steps and a 90th percentile of 42. This is the access pattern that makes context management hard. The window re-display suggests that the scaffold causes much of the difference, but each corpus pairs one scaffold with one model family, so we cannot separate the two.
 
 ### 4.3 RQ3: Replacement policies
 
@@ -98,13 +99,13 @@ SWE-agent's stream is nearly memoryless. Half of all references are to the obser
 
 Four observations stand out.
 
-**LRU is enough at a modest budget.** At 128,000 characters LRU misses 3.0% of distant OpenHands references and essentially none in SWE-agent. At 512,000 characters every policy is perfect. Clever replacement is only worth building when the budget is tight.
+**LRU is enough at a modest budget.** At 128,000 characters LRU misses 2.9% of distant OpenHands references and essentially none in SWE-agent. At 512,000 characters every policy is perfect. Clever replacement is only worth building when the budget is tight.
 
-**When the budget is tight, the gap is real in one scaffold only.** At 32,000 characters OpenHands loses 42.1% of far references under LRU and 28.5% under the clairvoyant policy, a gap of 13.6 points. SWE-agent's LRU is within 0.2 points of clairvoyant, because its references are almost all recent.
+**When the budget is tight, the gap is real in one scaffold only.** At 32,000 characters OpenHands loses 41.9% of far references under LRU and 28.5% under the clairvoyant policy, a gap of 13.4 points. SWE-agent's LRU is within 0.2 points of clairvoyant, because its references are almost all recent.
 
-**Last-N masking is a poor cache.** Keeping the last ten observations loses 52.6% of distant OpenHands references and 32.5% of SWE-agent ones. That is worse than LRU with a 32,000-character budget, and ten times worse than LRU in SWE-agent. Masking discards by count, so a single large test log can evict ten small, useful views. That masking nonetheless matches summarization in end-to-end accuracy [4] says something about agents rather than caches: a missed reference can often be repaired by re-reading the file. The cost of a miss is then an extra step, not a failure. Our miss ratios measure how often that repair would be needed.
+**Last-N masking is a poor cache.** Keeping the last ten observations loses 52.6% of distant OpenHands references and 32.5% of SWE-agent ones. That is worse than LRU with a 32,000-character budget, and ten times worse than LRU in SWE-agent. Masking discards by count, so a single large test log can evict ten small, useful views. That masking nonetheless matches summarization in end-to-end accuracy [4] says something about agents rather than caches: a missed reference can often be repaired by re-reading the file. The cost of a miss is then an extra step, not a failure. A miss ratio is therefore an upper bound on the re-reads a policy triggers, within what lexical references can detect: an agent may also carry on without the lost text. It is not an estimate of lost accuracy.
 
-**Admission matters only under pressure, and then it matters a lot.** Refusing to retain large outputs beyond the next step brings OpenHands at 32,000 characters from 42.1% to 31.6%, close to the clairvoyant 28.5%. The same rule at 128,000 characters raises the miss ratio from 3.0% to 18.7%, because the cache had room for those outputs and they were needed later.
+**Admission matters only under pressure, and then it matters a lot.** Refusing to retain large outputs beyond the next step brings OpenHands at 32,000 characters from 41.9% to 31.5%, close to the clairvoyant 28.5%. The same rule at 128,000 characters raises the miss ratio from 2.9% to 18.7%, because the cache had room for those outputs and they were needed later.
 
 **Table 6. Admission rule chosen on half A of instances, evaluated on half B.** A negative gap closed means the rule made things worse than plain LRU.
 
@@ -112,7 +113,17 @@ Four observations stand out.
 
 The split-half test confirms both halves of the story. At a tight OpenHands budget the rule chosen on half A closes 77% of the LRU-to-clairvoyant gap on half B. At every looser budget, and at every SWE-agent budget, the chosen rule is worse than plain LRU. **Admission should switch on under pressure, not be a fixed rule.** A context manager can apply it only when the budget is close to full.
 
-**Table 7. Observations never referenced, by size.**
+### 4.4 Batched compaction keeps most of LRU's benefit
+
+**Table 7. Per-step LRU against batched compaction.** *Re-read uncached* is the share of observation characters sent over the run that follow an eviction point and so miss the prefix cache.
+
+{{p2_batched}}
+
+Per-step LRU is not deployable as it stands. In OpenHands at 32,000 characters it changes earlier context 17 times per run, and a quarter of the observation characters it sends would miss the prefix cache. Compacting to half the budget cuts that to 4.7 evictions and 3.4%, and raises the miss ratio from 41.9% to 51.0%. At 128,000 characters the trade is better. Compaction to half needs 0.9 evictions per run instead of 4.9, cuts uncached re-reading from 10.1% to 1.2%, and loses 9.0% of far references instead of 2.9%. Most of LRU's advantage over last-N masking survives batching when the budget is moderate. At a tight budget, batching to half is only slightly better than keeping the last ten observations (51.0% against 52.6%).
+
+### 4.5 Size and disuse
+
+**Table 8. Observations never referenced, by size.**
 
 {{p2_t6}}
 
@@ -126,17 +137,17 @@ Size alone predicts disuse, but in the opposite direction from intuition. Small 
 
 **Trim, do not drop.** Most wasted characters are in lines that are never used, inside observations that are used. Line-level trimming of test logs and long views, for example keeping failures, tracebacks and the lines around a search hit, targets the waste directly.
 
-**Mind the prefix cache.** Every eviction rewrites earlier context, and a rewrite breaks prefix-cache reuse for everything after it [10], [11]. In the companion economics study, prefix caching cuts the cost of a run by 81–85% [15]. Evictions should therefore be batched at compaction points, not applied one at a time. A cache-aware context manager has two costs to trade: the references it loses and the cached prefix it invalidates.
+**Mind the prefix cache.** Every eviction rewrites earlier context, and a rewrite breaks prefix-cache reuse for everything after it [10], [11]. In the companion economics study, prefix caching cuts the cost of a run by 81–85% [15]. Evictions should therefore be batched at compaction points, not applied one at a time, and Table 7 prices that choice. A cache-aware context manager has two costs to trade: the references it loses and the cached prefix it invalidates.
 
 ## 6. Threats to Validity
 
 **Lexical references.** Carrier tokens detect reuse of identifiers. An agent can rely on an observation without repeating its identifiers, so utilization is a lower bound and never-referenced counts an upper bound.
 
-**Counterfactual replay.** The streams were produced by agents that saw their full context. An agent under a real budget would act differently, for instance by re-reading files. Miss ratios measure exposure, not outcome.
+**Counterfactual replay.** The streams were produced by agents that saw their full context. An agent under a real budget would act differently, for instance by re-reading files. Miss ratios measure exposure, not outcome. The uncached shares in Table 7 count observation text only, because the replay does not track the agent's own messages.
 
 **Clairvoyant is not optimal.** With variable sizes, furthest-next-use is a heuristic. A smarter offline policy could do better, so the gaps we report are conservative.
 
-**Generality.** Two scaffolds, four models, Python repositories.
+**Generality.** Two scaffolds, four models, Python repositories. Scaffold and model family are confounded: OpenHands runs use a Qwen model and SWE-agent runs use Llama fine-tunes. Differences between the corpora describe these two pairings and should not be read as scaffold effects.
 
 ## 7. Conclusion
 
@@ -144,7 +155,7 @@ Coding agents read far more than they use, and most of the excess sits inside ob
 
 ## Data Availability
 
-Both corpora are public on Hugging Face under CC BY 4.0 [12], [13]. The reference-stream extraction, the eviction simulator and the JSON result files behind every table are in the companion repository [16]. Running `trajlab.run_all` and `trajlab.pass2`, then `analysis/p2_reuse.py`, `analysis/p2b_eviction.py` and `analysis/tables_p2345.py`, regenerates every number in this paper.
+Both corpora are public on Hugging Face under CC BY 4.0 [12], [13]. The reference-stream extraction, the eviction simulator and the JSON result files behind every table are in the companion repository [16]. Running `trajlab.run_all`, `trajlab.pass2` and `trajlab.pass3`, then `analysis/p2_reuse.py`, `analysis/p2b_eviction.py`, `analysis/rev1_diagnostics.py` and `analysis/tables_p2345.py`, regenerates every number in this paper.
 
 ## Use of AI Tools
 
@@ -153,6 +164,10 @@ The author used Claude (Anthropic) to help write analysis code, draft and edit t
 ## Conflicts of Interest
 
 The author works in industry. This research was done independently, without employer funding, data or systems. The author maintains the open-source companion repository.
+
+## Version History
+
+**v1.1 (December 2026).** Adds batched compaction (§4.4). Fixes the order in which the simulator serves references within a step, which had depended on a random hash seed and moves OpenHands LRU miss ratios by up to 0.2 points. Corrects the abstract's statement of the admission rule's effect at 128,000 characters.
 
 ## References
 

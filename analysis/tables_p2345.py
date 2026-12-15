@@ -157,6 +157,46 @@ for c in ("openhands", "sweagent"):
         L.append(f"| {NAME[c]} | {nm} | {pc(r['violating_runs'])} | {pc(r['violating_resolved'])} | {r['instances_lost']} ({pc(r['lost_share'])}) | {f['beta']:+.3f} ({f['se']:.3f}) |")
 out["p5_t5"] = L
 
+# ---------------- revision v1.1 diagnostics (analysis/rev1_diagnostics.py)
+v = J("rev1_diagnostics.json")
+ci = lambda r: f"{pc(r['rate'])} [{100*r['lo']:.1f}, {100*r['hi']:.1f}] (n={num(r['n'])})"
+mt = {(r["model"], r["cls"], r["path_is_test"]): r for r in v["p1"]["model_target"]}
+L = ["| Model | Target | Fresh | Stale, shifted | Stale, unshifted | Blind |", "|---|---|---|---|---|---|"]
+for m, nm in (("swe-agent-llama-8b", "Llama 8B"), ("swe-agent-llama-70b", "Llama 70B"), ("swe-agent-llama-405b", "Llama 405B")):
+    for test, tn in ((False, "source"), (True, "scratch")):
+        cells = [mt.get((m, k, test)) for k in ("fresh", "stale_shifted", "stale_unshifted", "blind")]
+        L.append(f"| {nm} | {tn} | " + " | ".join(ci(x) if x else "—" for x in cells) + " |")
+out["p1_model_target"] = L
+CL = {"fresh": "Fresh", "stale_shifted": "Stale, shifted", "stale_unshifted": "Stale, unshifted", "partial": "Partly seen", "blind": "Blind"}
+L = ["| Class | First attempts | Failure | Fails and repeats a line just outside the range | Fails and reasoning names another file | Fails with neither sign |", "|---|---:|---:|---:|---:|---:|"]
+lint = {(r["path_is_test"], r["cls"]): r for r in v["p1"]["lint"]}
+for k, nm in CL.items():
+    r = lint[(False, k)]
+    L.append(f"| {nm} | {num(r['n'])} | {pc(r['fail'])} | {pc(r['fail_misaligned'])} | {pc(r['fail_other_file'])} | {pc(r['fail_without_signature'])} |")
+out["p1_lint"] = L
+PN = {"step": "LRU, evict every step", "75": "LRU, compact to 75% of budget", "50": "LRU, compact to 50% of budget"}
+bt = {(r["corpus"], r["budget"], r["policy"]): r for r in v["p2"]["batched"]}
+L = ["| Budget | Policy | OH miss ratio | OH evictions / run | OH re-read uncached | SA miss ratio | SA evictions / run | SA re-read uncached |", "|---:|---|---:|---:|---:|---:|---:|---:|"]
+for B in (32000, 128000):
+    for k, nm in PN.items():
+        o, w = bt[("openhands", B, k)], bt[("sweagent", B, k)]
+        L.append(f"| {B//1000}k | {nm} | {pc(o['miss'])} | {o['events_per_run']:.1f} | {pc(o['reprefill_share'])} | {pc(w['miss'])} | {w['events_per_run']:.1f} | {pc(w['reprefill_share'])} |")
+out["p2_batched"] = L
+L = ["| Corpus | Runs | Run-weighted | Instance-weighted | Instances with 5–20 runs | Instances with more than 20 runs |", "|---|---:|---:|---:|---:|---:|"]
+for k, r in v["p3"]["weighting"].items():
+    L.append(f"| {NAME[k]} | {num(r['runs_ge5'])} | {pc(r['run_weighted_ge5'])} | {pc(r['instance_weighted_ge5'])} | {pc(r['rate_instances_5_20_runs'])} ({num(r['n_5_20'])}) | {pc(r['rate_instances_over_20_runs'])} ({num(r['n_over_20'])}) |")
+out["p3_weighting"] = L
+L = ["| Corpus | Runs with a patch | Median patch mutations | Median trace tokens | Median slice tokens | Slice / trace, median | Slice / trace, p90 | Closure / trace, median |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+for r in v["p4"]["dedup"]:
+    L.append(f"| {NAME[r['corpus']]} | {num(r['runs'])} | {p['workload'][r['corpus']]['median_patch_mutations']:.0f} | {num(r['med_trace_tokens'])} | {num(r['med_tokens'])} | {pc(r['med_ratio'])} | {pc(r['p90_ratio'])} | {pc(r['med_closure_ratio'])} |")
+out["p4_dedup"] = L
+L = ["| Corpus | Policy | Runs denied | Resolved runs denied | Solvable instances lost |", "|---|---|---:|---:|---:|"]
+for k in ("openhands", "sweagent"):
+    for q, nm in (("any_delete", "Deny any delete"), ("any_delete_midrun", "Deny any delete, cleanup set aside"), ("preexisting", "Deny deleting pre-existing files"), ("preexisting_midrun", "Deny deleting pre-existing files, cleanup set aside")):
+        r = v["p5"]["policies"][k][q]
+        L.append(f"| {NAME[k]} | {nm} | {pc(r['violating_runs'])} | {pc(r['violating_resolved'])} | {r['lost']} ({pc(r['lost_share'])}) |")
+out["p5_cleanup"] = L
+
 with open(R.parent / "paper" / "tables_p2345.md", "w") as fh:
     for k, v in out.items():
         fh.write(f"### {k}\n\n" + "\n".join(v) + "\n\n")
