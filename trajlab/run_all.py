@@ -2,7 +2,7 @@
 
     .venv/bin/python -m trajlab.run_all [--limit N] [--workers W]
 
-Output root: $TRAJLAB_OUT or /Volumes/ExternalHD/trajectory-lab/out
+Output root: $TRAJLAB_OUT or ./out
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import pyarrow.parquet as pq
 from .analyses import process
 from .normalize import chunks, iter_chunk
 
-OUT = os.environ.get("TRAJLAB_OUT", "/Volumes/ExternalHD/trajectory-lab/out")
+OUT = os.environ.get("TRAJLAB_OUT", "out")
 
 
 def _write(table: str, name: str, rows: list):

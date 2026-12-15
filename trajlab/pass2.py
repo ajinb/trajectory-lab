@@ -33,7 +33,7 @@ from .analyses import BUDGETS, LASTN, obs_kind, toks
 from .bashparse import analyze as bash_analyze, simple_commands, _tokens
 from .normalize import chunks, iter_chunk
 
-OUT = os.environ.get("TRAJLAB_OUT", "/Volumes/ExternalHD/trajectory-lab/out")
+OUT = os.environ.get("TRAJLAB_OUT", "out")
 MISSING_MOD = re.compile(r"(ModuleNotFoundError|No module named|ImportError: cannot import|command not found)")
 INSTALL = re.compile(r"^(sudo\s+)?(pip3?|python3?\s+-m\s+pip|uv\s+pip)\s+install\b(.*)$")
 

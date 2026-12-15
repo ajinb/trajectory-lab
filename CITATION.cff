@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or its result files, please cite it and the original datasets."
+title: "trajectory-lab: parser, provenance graph and analyses for the trajectory studies"
+authors:
+  - family-names: Baby
+    given-names: Ajin
+    orcid: "https://orcid.org/0009-0007-6190-9516"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/ajinb/trajectory-lab"
+url: "https://cloudandsre.com/research/reconstructed-not-stale/"

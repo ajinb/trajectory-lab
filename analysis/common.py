@@ -8,7 +8,7 @@ import os
 import duckdb
 import numpy as np
 
-OUT = os.environ.get("TRAJLAB_OUT", "/Volumes/ExternalHD/trajectory-lab/out")
+OUT = os.environ.get("TRAJLAB_OUT", "out")
 RES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 CPT = 4.0  # characters per token, stated assumption (no tokenizer downloaded)
 

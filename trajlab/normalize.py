@@ -22,6 +22,8 @@ chars-per-token ratio; no tokenizer is downloaded.
 """
 from __future__ import annotations
 
+import os
+
 import json
 import re
 
@@ -251,8 +253,9 @@ def normalize_sweagent(row: dict, traj_id: str) -> dict:
 
 # ---------------------------------------------------------------- loading
 
-OH_PATH = "/Volumes/ExternalHD/trajectory-lab/data/openhands/trajectories.parquet"
-SA_GLOB = "/Volumes/ExternalHD/trajectory-lab/data/sweagent/train-{:05d}-of-00012.parquet"
+DATA = os.environ.get("TRAJLAB_DATA", "data")
+OH_PATH = os.path.join(DATA, "openhands", "trajectories.parquet")
+SA_GLOB = os.path.join(DATA, "sweagent", "train-{:05d}-of-00012.parquet")
 
 
 def chunks():
