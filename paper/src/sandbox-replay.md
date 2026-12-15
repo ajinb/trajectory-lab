@@ -107,7 +107,7 @@ SWE-agent behaves differently. Its network use is rare, so a no-network policy l
 
 **Most OpenHands installs reinstall the repository under test or its requirements**: 19,853 of 25,107 installs. Another 4,057 follow an error that named a missing module or command. Only 1,197 installs, in 1.3% of runs, are unprompted. SWE-agent installs are fewer and mostly need-driven.
 
-**Table 5. Provenance-aware policies.**
+**Table 5. Provenance-aware policies.** *Deny any delete* counts deletes whose target could be resolved to a file (agent-created or pre-existing). Glob and directory deletes are left out, so its figures are slightly lower than the blanket delete policy in Table 2.
 
 {{p5_t5}}
 
