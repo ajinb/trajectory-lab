@@ -11,6 +11,8 @@ Tables:
   age         failure by age of the source observation
   fe          within-instance association of hazard exposure with resolution
   agreement   lexical-provenance proxy vs exact anchor provenance
+  rejected_before_check       OpenHands calls rejected before the anchor was looked up
+  classes_first_checked_only  first-attempt failure with those calls left out
 """
 from __future__ import annotations
 
@@ -54,7 +56,7 @@ R["by_target"] = [{"corpus": a, "scratch_or_test": bool(t), "cls": b, "n": n, "f
 
 rows = c.execute("""
   SELECT target_mismatch, count(*) n, sum(fail::INT) fails
-  FROM coh WHERE corpus='sweagent' GROUP BY target_mismatch""").fetchall()
+  FROM coh WHERE corpus='sweagent' GROUP BY target_mismatch ORDER BY target_mismatch DESC""").fetchall()
 R["mismatch"] = [{"target_mismatch": bool(a), "n": n, "fails": k, "rate": wilson(k, n)} for a, n, k in rows]
 
 rows = c.execute("""
@@ -119,6 +121,13 @@ for corpus in ("openhands", "sweagent"):
     allf = sum(r["fails"] for r in R["classes_first"] if r["corpus"] == corpus)
     ex[corpus] = {"first_attempts": tot, "excess_failures": exc, "share_of_first_attempt_failures": exc / allf}
 R["excess"] = ex
+# OpenHands calls rejected before the anchor was looked up (old text equal to new text, bad path, other)
+PRE = "corpus='openhands' AND err IS NOT NULL AND err NOT IN ('nomatch','multi')"
+R["rejected_before_check"] = c.execute(f"""SELECT err, count(*) n, sum((NOT retry)::INT) first_attempts FROM coh
+    WHERE {PRE} GROUP BY err ORDER BY n DESC""").df().to_dict("records")
+rows = c.execute(f"""SELECT cls, count(*) n, sum(fail::INT) fails FROM coh
+    WHERE corpus='openhands' AND NOT retry AND NOT ({PRE}) GROUP BY cls ORDER BY cls""").fetchall()
+R["classes_first_checked_only"] = [{"cls": a, "n": n, "fails": k, "rate": wilson(k, n)} for a, n, k in rows]
 
 save("p1_coherence.json", R)
 if "-v" in sys.argv:

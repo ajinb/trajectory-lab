@@ -41,7 +41,8 @@ def _oh_err(obs: str) -> str | None:
     if not obs.startswith("ERROR") and not obs.startswith("No replacement"):
         return None
     for name, pat in OH_ERR_PATTERNS:
-        if pat.search(obs[:2000]):
+        # search the whole message: the diagnosis follows the quoted old_str, which can be long
+        if pat.search(obs):
             return name
     return "other"
 

@@ -1,9 +1,10 @@
 ---
 title: "Reconstructed, Not Stale: A Context-Provenance Study of 958,000 Edits in 147,000 Coding-Agent Trajectories"
-description: "Content-anchored edits shrug off stale views; anchors the agent pieces together from fragments fail 18× more often. Line-number edits turn staleness into failure."
+description: "Content-anchored edits shrug off stale views; anchors the agent pieces together from fragments fail 24× more often. Line-number edits turn staleness into failure."
 authors: ["Ajin Baby"]
 pubDate: "2026-12-14"
-version: "v1.1"
+updatedDate: "2026-12-16"
+version: "v1.2"
 status: "preprint"
 keywords: ["coding agents", "agent trajectories", "context engineering", "context provenance", "cache coherence", "agent-computer interface", "SWE-bench", "empirical software engineering"]
 pdf: "/research/reconstructed-not-stale.pdf"
@@ -15,7 +16,7 @@ code:
 
 ## Abstract
 
-A coding agent's context is an append-only log of observations of a file system that the agent itself keeps changing. Nothing in the log is invalidated when the file changes, so the context behaves like a cache without coherence. We measure what that costs, using a *context-provenance graph* built for every run in two public corpora of real agent trajectories: 67,074 OpenHands runs (one model, content-anchored `str_replace` edits) and 80,036 SWE-agent runs (three models, line-numbered `edit a:b` edits), 147,110 runs and 957,979 edits in all. For each edit we find the observation its addressing came from and whether a later write made that observation stale, then compare first-attempt failure rates across provenance classes. Three findings change the usual advice. **First, staleness barely matters when edits are anchored by content**: anchors copied from a view that a later write had made stale fail 1.6% of the time, against 1.0% for fresh ones, because an anchor survives any edit that does not touch it. **Second, the hazard is reconstruction**: anchors that no single observation contains, which the agent assembled from several partial views and its own earlier edits, fail 18.4% of the time, and anchors containing lines the agent never observed fail 53.7%. Those two classes are 4.6% of edits but cause 85% of the first-attempt failures in excess of the fresh rate. **Third, line-number addressing converts staleness into failure**: SWE-agent edits whose line range came from a window predating a line-shifting write fail 25.9% of the time, and blind edits to lines never displayed fail 44.8%, against 16.0% for fresh ranges. On repository source files the gap is wider for shifted ranges (37.9% against 20.9%), and 70% of their excess failures show the direct sign of a range that is off by a few lines. Blind edits on source fail more often than fresh ones for each of the three SWE-agent models. The excess for shifted ranges rests on the 70B model, which made 90% of them. Writes made through the shell, which the editor never echoes, make content anchors stale with 3.7 times the failure rate of editor writes (5.9% vs 1.6%). Within a task, the share of hazardous edits in a run is only weakly associated with whether the run resolves the issue. Its cost shows up as failed edits and retries more than as failed tasks. We release the parser, the graph builder and every analysis script.
+A coding agent's context is an append-only log of observations of a file system that the agent itself keeps changing. Nothing in the log is invalidated when the file changes, so the context behaves like a cache without coherence. We measure what that costs, using a *context-provenance graph* built for every run in two public corpora of real agent trajectories: 67,074 OpenHands runs (one model, content-anchored `str_replace` edits) and 80,036 SWE-agent runs (three models, line-numbered `edit a:b` edits), 147,110 runs and 957,979 edits in all. For each edit we find the observation its addressing came from and whether a later write made that observation stale, then compare first-attempt failure rates across provenance classes. Three findings change the usual advice. **First, staleness barely matters when edits are anchored by content**: anchors copied from a view that a later write had made stale fail 1.7% of the time, against 1.0% for fresh ones, because an anchor survives any edit that does not touch it. **Second, the hazard is reconstruction**: anchors that no single observation contains, which the agent assembled from several partial views and its own earlier edits, fail 24.3% of the time, and anchors containing lines the agent never observed fail 57.9%. Those two classes are 4.7% of edits but cause 86% of the first-attempt failures in excess of the fresh rate. **Third, line-number addressing converts staleness into failure**: SWE-agent edits whose line range came from a window predating a line-shifting write fail 25.9% of the time, and blind edits to lines never displayed fail 44.8%, against 16.0% for fresh ranges. On repository source files the gap is wider for shifted ranges (37.9% against 20.9%), and 70% of their excess failures show the direct sign of a range that is off by a few lines. Blind edits on source fail more often than fresh ones for each of the three SWE-agent models. The excess for shifted ranges rests on the 70B model, which made 90% of them. Writes made through the shell, which the editor never echoes, make content anchors stale with about five times the failure rate of editor writes (8.4% vs 1.7%). Within a task, the share of hazardous edits in a run is only weakly associated with whether the run resolves the issue. Its cost shows up as failed edits and retries more than as failed tasks. We release the parser, the graph builder and every analysis script.
 
 **Keywords:** coding agents, agent trajectories, context engineering, context provenance, cache coherence, agent-computer interface, SWE-bench, empirical software engineering.
 
@@ -136,52 +137,56 @@ Run outcome depends mostly on task difficulty [15], [16], and hard tasks also pr
 
 ### 5.1 Prevalence (RQ1)
 
-Stale addressing is common in OpenHands and rare in SWE-agent. In OpenHands, 16.4% of edits copy their anchor from a view that a later write had made stale, and 34.1% of runs contain at least one such edit. Reconstructed and unseen anchors are 4.6% of edits. In SWE-agent, 3.8% of edits use a range from a stale window, 7.6% of runs contain one, and 7.4% address lines that were only partly or never displayed. The difference is mechanical. SWE-agent re-displays the edited window after every successful edit, so its agent usually works from a fresh view. OpenHands echoes only a snippet, and its agent often edits a file several times from one long view.
+Stale addressing is common in OpenHands and rare in SWE-agent. In OpenHands, 16.4% of edits copy their anchor from a view that a later write had made stale, and 34.1% of runs contain at least one such edit. Reconstructed and unseen anchors are 4.7% of edits. In SWE-agent, 3.8% of edits use a range from a stale window, 7.6% of runs contain one, and 7.4% address lines that were only partly or never displayed. The difference is mechanical. SWE-agent re-displays the edited window after every successful edit, so its agent usually works from a fresh view. OpenHands echoes only a snippet, and its agent often edits a file several times from one long view.
 
 ### 5.2 Content anchors: staleness is nearly harmless (RQ2)
 
 | Class | Edits (all) | Share | First attempts | First-attempt failure [95% CI] | All-attempt failure |
 |---|---|---|---|---|---|
-| Fresh | 186,780 | 55.1% | 175,219 | 1.0% [1.0, 1.0] | 1.6% |
-| Self-authored | 80,607 | 23.8% | 77,137 | 1.2% [1.1, 1.3] | 1.4% |
-| Stale | 55,565 | 16.4% | 53,791 | 1.6% [1.5, 1.7] | 1.9% |
-| Reconstructed | 14,011 | 4.1% | 12,303 | 18.4% [17.7, 19.1] | 22.1% |
-| Unseen | 1,790 | 0.5% | 1,506 | 53.7% [51.1, 56.2] | 56.9% |
+| Fresh | 186,780 | 55.1% | 175,219 | 1.0% [1.0, 1.1] | 1.6% |
+| Self-authored | 80,607 | 23.8% | 77,137 | 1.3% [1.2, 1.4] | 1.6% |
+| Stale | 55,565 | 16.4% | 53,791 | 1.7% [1.6, 1.8] | 2.0% |
+| Reconstructed | 14,011 | 4.1% | 12,303 | 24.3% [23.6, 25.1] | 29.0% |
+| Unseen | 1,790 | 0.5% | 1,506 | 57.9% [55.4, 60.4] | 62.3% |
 
 **Table 2.** OpenHands content-anchored edits by addressing provenance.
 
-A stale anchor fails 1.6% of the time on its first attempt, against 1.0% for a fresh one. That is statistically clear and practically small. The reason is in what an anchor is. An anchor asserts that a specific piece of text exists. An intervening write invalidates that assertion only if it touched that text, and most intervening writes are to other parts of the file. Most stale views are stale somewhere else.
+The table counts every `str_replace` call. In 10,010 of them, 8,765 of them first attempts, the editor rejected the call before it looked for the anchor, almost always because the old and new text were identical. We do not count those as addressing failures. With those calls left out, first attempts fail 24.9% of the time for reconstructed anchors, 61.5% for unseen ones, 1.7% for stale ones and 1.0% for fresh ones.
 
-Fresh anchors also fail for a different reason than the others. Of the 2,913 failed fresh edits (all attempts), 2,668 failed because the anchor occurred more than once, and only 245 because it was absent. A fresh anchor is right but not unique. Reconstructed and unseen anchors fail the other way: 3,074 of 3,103 and 1,012 of 1,018 failed because the text did not exist.
+A stale anchor fails 1.7% of the time on its first attempt, against 1.0% for a fresh one. That is statistically clear and practically small. The reason is in what an anchor is. An anchor asserts that a specific piece of text exists. An intervening write invalidates that assertion only if it touched that text, and most intervening writes are to other parts of the file. Most stale views are stale somewhere else.
+
+Fresh anchors also fail for a different reason than the others. Of the 2,964 failed fresh edits (all attempts), 2,668 failed because the anchor occurred more than once, and only 296 because it was absent. A fresh anchor is right but not unique. Reconstructed and unseen anchors fail the other way: 4,032 of 4,061 and 1,109 of 1,115 failed because the text did not exist.
 
 ### 5.3 The hazard is reconstruction (RQ2)
 
-An anchor that no single observation contains fails 18.4% of the time on its first attempt even when nearly all of its lines were observed somewhere. That is 18 times the fresh rate. An anchor containing lines the agent never observed fails 53.7% of the time. Together these two classes are 4.6% of edits. Measured against the fresh rate, OpenHands has about 3,430 excess first-attempt failures, which is 52% of all its first-attempt failures. Reconstructed and unseen anchors cause 85% of that excess. Stale anchors, at 16.4% of edits, cause 10%, and self-authored anchors 5%. The mechanism is the one the inspection showed. The agent creates a scratch script, edits it three times, and later wants to change a block that now exists only as the merge of its original text and three diffs. It writes the anchor from that mental merge and gets the merge wrong. Reconstruction failure is a property of how the agent knows the text, not of how old its knowledge is. A recently written block can still be reconstructed wrongly.
+An anchor that no single observation contains fails 24.3% of the time on its first attempt even when nearly all of its lines were observed somewhere. That is 24 times the fresh rate. An anchor containing lines the agent never observed fails 57.9% of the time. Together these two classes are 4.7% of edits. Measured against the fresh rate, OpenHands has about 4,310 excess first-attempt failures, which is 57% of all its first-attempt failures. Reconstructed and unseen anchors cause 86% of that excess. Stale anchors, at 16.4% of edits, cause 9%, and self-authored anchors 5%. The mechanism is the one the inspection showed. The agent creates a scratch script, edits it three times, and later wants to change a block that now exists only as the merge of its original text and three diffs. It writes the anchor from that mental merge and gets the merge wrong. Reconstruction failure is a property of how the agent knows the text, not of how old its knowledge is. A recently written block can still be reconstructed wrongly.
 
-Whether the target is repository source or the agent's own test or scratch file barely changes this (Table 6). Reconstructed anchors fail 18.0% of the time on source files and 18.8% on scratch files.
+The hazard is there whether the target is repository source or the agent's own test or scratch file (Table 6). Reconstructed anchors fail 22.9% of the time on source files and 26.0% on scratch files.
 
 ### 5.4 What keeps the agent coherent, and what does not (RQ3)
 
 | Write that made the anchor stale | First attempts | Failure [95% CI] |
 |---|---|---|
-| Editor | 52,236 | 1.6% [1.5, 1.7] |
-| Repository-wide (git, patch) | 1,317 | 1.5% [1.0, 2.3] |
-| Shell (redirect, `sed -i`, `mv`, …) | 238 | 5.9% [3.5, 9.6] |
+| Editor | 52,236 | 1.7% [1.6, 1.8] |
+| Repository-wide (git, patch) | 1,317 | 1.6% [1.0, 2.4] |
+| Shell (redirect, `sed -i`, `mv`, …) | 238 | 8.4% [5.5, 12.6] |
 
 **Table 3.** Stale OpenHands anchors by the write that made them stale.
 
-When the write that made an anchor stale went through the editor, the stale anchor fails no more often than any other stale anchor. When it went through the shell, it fails 3.7 times as often. The editor confirms every write with an echo of the edited region, so the agent's context sees the change it made. A `sed -i` or a heredoc redirect prints nothing about the file's new content, so the agent's latest view of that file is silently out of date. Shell writes are rare here (238 first attempts), and the interval is wide, but the direction is consistent with the next table.
+When the write that made an anchor stale went through the editor, the stale anchor fails no more often than any other stale anchor. When it went through the shell, it fails about five times as often. The editor confirms every write with an echo of the edited region, so the agent's context sees the change it made. A `sed -i` or a heredoc redirect prints nothing about the file's new content, so the agent's latest view of that file is silently out of date. Shell writes are rare here (238 first attempts), and the interval is wide, but the direction is consistent with the next table.
 
 | Source observation | Class | First attempts | Failure [95% CI] |
 |---|---|---|---|
-| Edit echo | fresh | 59,526 | 0.6% [0.5, 0.6] |
+| Edit echo | fresh | 59,526 | 0.6% [0.5, 0.7] |
 | File view | fresh | 111,551 | 1.1% [1.0, 1.2] |
 | File view | stale | 29,002 | 1.5% [1.4, 1.7] |
-| Edit echo | stale | 23,222 | 1.5% [1.3, 1.6] |
+| Edit echo | stale | 23,222 | 1.6% [1.5, 1.8] |
 | Shell inspection (`cat`, `grep`, `sed -n`) | fresh | 2,713 | 3.4% [2.8, 4.2] |
 | Shell inspection | stale | 1,098 | 3.9% [2.9, 5.2] |
 | Python script output | fresh | 857 | 6.7% [5.2, 8.5] |
+| Git output | fresh | 302 | 3.0% [1.6, 5.6] |
 | Python script output | stale | 218 | 16.5% [12.2, 22.0] |
+| Test output | fresh | 187 | 12.8% [8.8, 18.4] |
 
 **Table 4.** OpenHands first-attempt failure by the kind of observation the anchor came from (cells with at least 150 edits).
 
@@ -223,8 +228,8 @@ On source files, blind and *stale, unshifted* ranges fail more often than fresh 
 
 | Corpus | Target | Fresh | Stale (any) | Reconstructed / blind |
 |---|---|---|---|---|
-| OpenHands | repository source | 0.8% | 1.3% | 18.0% |
-| OpenHands | test or scratch file | 2.3% | 3.6% | 18.8% |
+| OpenHands | repository source | 0.8% | 1.4% | 22.9% |
+| OpenHands | test or scratch file | 2.3% | 3.7% | 26.0% |
 | SWE-agent | repository source | 20.9% | 43.4% | 37.5% |
 | SWE-agent | test or scratch file | 10.7% | 6.5% | 54.7% |
 
@@ -241,13 +246,13 @@ On repository source files, which are the edits that end up in the patch, SWE-ag
 
 **Table 7.** Within-instance linear probability of resolution. Coefficients are percentage points per unit change in each share (0 to 1). Instance fixed effects; SEs clustered by instance.
 
-Within a task, hazardous addressing has a small association with whether a run resolves the issue. In OpenHands it is indistinguishable from zero. In SWE-agent, moving a run from no stale edits to all stale edits lowers its resolution probability by 2.4 points, and the same is true of blind and partly-seen edits. Run length, the usual marker of a struggling run, matters more in both corpora. The cost of incoherent context is paid mainly in failed edits and retries: 267,731 of the 957,979 edits are retries of a failed edit, and retries fail at 68.8%. It is paid much less in failed tasks. Agents notice a loud failure, re-read, and try again. That is the reason to prefer loud failures. It is also a warning about the silent kind that §5.5 cannot see.
+Within a task, hazardous addressing has a small association with whether a run resolves the issue. In OpenHands it is indistinguishable from zero. In SWE-agent, moving a run from no stale edits to all stale edits lowers its resolution probability by 2.4 points, and the same is true of blind and partly-seen edits. Run length, the usual marker of a struggling run, matters more in both corpora. The cost of incoherent context is paid mainly in failed edits and retries: 267,731 of the 957,979 edits are retries of a failed edit, and retries fail at 68.9%. It is paid much less in failed tasks. Agents notice a loud failure, re-read, and try again. That is the reason to prefer loud failures. It is also a warning about the silent kind that §5.5 cannot see.
 
 ## 6. Discussion
 
 **Content addressing is the coherence protocol.** The cheapest way to make an append-only context safe against the agent's own writes is to make every write assert what it expects to find. An anchor is a compare-and-swap: it succeeds only if its precondition still holds. Under that discipline, 16% of edits copy from a stale view and pay almost nothing for it. Position addressing has no precondition. It must be fresh to be safe, and we observe the cost when it is not. Interfaces that still accept line numbers, including tools that act on "the current file", should carry a content check or reject ranges whose window predates a shifting write.
 
-**Guard against reconstruction, not age.** Age-based context policies, such as masking old observations or re-reading after N steps, aim at the wrong variable for content-anchored editors. The hazardous edits are those whose anchor no single observation contains. That is cheap to detect before the call: search the context for the anchor. If it is absent, re-view the target region first. The check costs one substring search, and it targets the 4.6% of edits that cause 85% of the excess failures.
+**Guard against reconstruction, not age.** Age-based context policies, such as masking old observations or re-reading after N steps, aim at the wrong variable for content-anchored editors. The hazardous edits are those whose anchor no single observation contains. That is cheap to detect before the call: search the context for the anchor. If it is absent, re-view the target region first. The check costs one substring search, and it targets the 4.7% of edits that cause 86% of the excess failures.
 
 **Echo every write; invalidate on side channels.** The editor's echo is why editor-made staleness is harmless and editor-sourced anchors are the most reliable. Shell writes have no echo. A runtime that sees `sed -i`, a heredoc or a `mv` touching a file the agent has viewed should either echo the new region or annotate the old view as stale. Concord's annotation policy [8] is exactly this mechanism. Our data say where it matters most: side-channel writes, not editor writes.
 
@@ -284,6 +289,8 @@ The author used Claude (Anthropic) to help write analysis code, inspect the samp
 The author works in industry. This research was done independently, without employer funding, data or systems. The author maintains the open-source companion repository.
 
 ## Version History
+
+**v1.2 (December 2026).** Corrects the OpenHands failure counts. The parser searched only the first 2,000 characters of an error message, and an error that quotes a long anchor gives its reason after the quote. v1.0 and v1.1 therefore counted 1,272 failed edits, 910 of them first attempts, as successes. The first-attempt failure rate rises from 18.4% to 24.3% for reconstructed anchors and from 53.7% to 57.9% for unseen ones. The other three classes move by at most 0.1 points. Tables 2, 3, 4 and 6 and every figure in the text that depends on them are updated. The provenance classes, the SWE-agent results and Table 7 do not change. This version also says how calls rejected before the anchor was looked up are counted, corrects the share of reconstructed and unseen anchors from 4.6% to 4.7%, and adds two rows that were missing from Table 4.
 
 **v1.1 (December 2026).** Adds Table 5a and the per-model, per-target Table 5b. Corrects the explanation of *stale, unshifted* edits: v1.0 said they were mostly re-edits of lines the agent had just changed, but only 2.8% are. Limits the shifted-range claim to the 70B model. Corrects who inspected the samples.
 
