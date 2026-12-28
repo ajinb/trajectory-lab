@@ -10,6 +10,8 @@ Measurement code for five studies of real coding-agent trajectories. Every numbe
 | 4 | How much of a trace backs each file change? | `analysis/p4_slices.py` |
 | 5 | What would common sandbox policies cost? | `analysis/p5_sandbox.py`, `analysis/p5b_sandbox.py` |
 
+Study 2 is published as a preprint (not peer reviewed): [Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs](https://cloudandsre.com/research/context-reuse-eviction/). Please cite the Preprints.org version, DOI [10.20944/preprints202612.2747.v1](https://doi.org/10.20944/preprints202612.2747.v1).
+
 ## Data
 
 Two public corpora on Hugging Face, both CC BY 4.0. They are not redistributed here.
